@@ -417,6 +417,108 @@ def header_body(theme):
     return "".join(parts)
 
 
+PROJECTS = [
+    {
+        "key": "cloudforge",
+        "index": "01",
+        "kind": "PLATFORM",
+        "name": "CloudForge",
+        "desc": "self-service cloud deploys · gitops · reliability",
+        "chips": ["FastAPI", "Kubernetes", "Terraform", "Argo CD"],
+        "motif": "cube",
+    },
+    {
+        "key": "taskflow",
+        "index": "02",
+        "kind": "FULL-STACK",
+        "name": "TaskFlow",
+        "desc": "full-stack app on aws · end-to-end delivery",
+        "chips": ["AWS", "Docker", "Terraform", "Actions"],
+        "motif": "flow",
+    },
+]
+
+
+def chip_row(chips, x, y, p, accent):
+    out = []
+    cx = x
+    for label in chips:
+        cw = round(12 + len(label) * 5.3, 1)
+        out.append(f'<rect x="{cx}" y="{y}" width="{cw}" height="16" rx="8" fill="{p["card"]}" stroke="{p["edge"]}"/>')
+        out.append(
+            f'<text x="{cx + cw/2}" y="{y + 11.5}" text-anchor="middle" '
+            f'class="mono" font-size="8" fill="{p["muted"]}">{label}</text>'
+        )
+        cx += cw + 5
+    return "".join(out)
+
+
+def build_card(theme, project):
+    p = THEMES[theme]
+    acc = p["accents"]
+    w, h = 410, 136
+    accent = acc[1] if project["motif"] == "cube" else acc[3]
+    body = [f'<g clip-path="url(#clip)">']
+    body.append(dot_pattern(theme, step=18, opacity=0.6 if theme == "dark" else 0.7))
+    # index label
+    body.append(
+        f'<text x="20" y="26" class="mono" font-size="8.6" letter-spacing="2.6" '
+        f'fill="{accent}">{project["index"]} / {project["kind"]}</text>'
+    )
+    # name
+    body.append(
+        f'<text x="20" y="52" class="sans" font-size="20" font-weight="700" fill="{p["text"]}">{project["name"]}</text>'
+    )
+    # desc
+    body.append(
+        f'<text x="20" y="72" class="sans" font-size="10.4" fill="{p["muted"]}">{project["desc"]}</text>'
+    )
+    # chips: two rows of two
+    body.append(chip_row(project["chips"][:2], 22, 90, p, accent))
+    body.append(chip_row(project["chips"][2:], 22, 114, p, accent))
+    # motif SVG (simple cube/flow placeholder rects with accent color)
+    if project["motif"] == "cube":
+        # simple 3d cube outline motif
+        cx, cy = 330, 72
+        A, B = 23, 12
+        H = 20
+        top = f"{cx},{cy-H} {cx+A},{cy+B-H} {cx},{cy+2*B-H} {cx-A},{cy+B-H}"
+        left = f"{cx-A},{cy+B-H} {cx},{cy+2*B-H} {cx},{cy+2*B} {cx-A},{cy+B}"
+        right = f"{cx},{cy+2*B-H} {cx+A},{cy+B-H} {cx+A},{cy+B} {cx},{cy+2*B}"
+        body.append(f'<polygon points="{left}" fill="{mix(acc[1], p["card"], .55)}"/>')
+        body.append(f'<polygon points="{right}" fill="{mix(acc[1], "#000000" if theme == "dark" else p["deep"], .38)}"/>')
+        body.append(f'<polygon points="{top}" fill="{acc[1]}" class="c1"/>')
+        # small orbit + satellite
+        body.append(
+            f'<circle cx="330" cy="96" r="2.6" fill="{acc[3]}" class="c3">'
+            f'<animateMotion dur="18s" repeatCount="infinite" '
+            f'path="M 268,96 a 62,20 0 1,0 124,0 a 62,20 0 1,0 -124,0"/>'
+            f'</circle>'
+        )
+    else:
+        # flow motif: three parallel bezier paths with moving dots
+        colors = [acc[0], acc[3], acc[1]]
+        for idx, color in enumerate(colors):
+            y = 44 + idx * 18
+            # spine
+            body.append(
+                f'<path d="M 298,{y} C 334,{y} 320,{y+16} 356,{y+16} '
+                f' C 380,{y+24} 398,{y+24}" fill="none" stroke="{color}" '
+                f'stroke-width="1.2" opacity=".5"/>'
+            )
+            # moving dot
+            body.append(
+                f'<circle cx="298" cy="{y+8}" r="3" fill="{color}" '
+                f'style="animation:drift 9s ease-in-out {idx*3}s infinite"/>'
+            )
+            # end dot
+            body.append(
+                f'<circle cx="398" cy="{y+8}" r="3" fill="{color}"/>'
+            )
+    body.append(f'</g>')
+    return shell(theme, w, h, f"{project['name']} — {project['desc'][:30]}", "".join(body), radius=14)
+
+
 def build_pulse(theme, stats):
     p = THEMES[theme]
     acc = p["accents"]
@@ -494,6 +596,10 @@ def main():
             f.write(header_body(theme))
         with open(os.path.join(ASSET_DIR, f"pulse-{theme}.svg"), "w", encoding="utf-8") as f:
             f.write(build_pulse(theme, stats))
+        with open(os.path.join(ASSET_DIR, f"cloudforge-{theme}.svg"), "w", encoding="utf-8") as f:
+            f.write(build_card(theme, PROJECTS[0]))
+        with open(os.path.join(ASSET_DIR, f"taskflow-{theme}.svg"), "w", encoding="utf-8") as f:
+            f.write(build_card(theme, PROJECTS[1]))
     print("profile assets generated")
 
 if __name__ == "__main__":
