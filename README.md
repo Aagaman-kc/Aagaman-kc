@@ -59,24 +59,22 @@ A full-stack application deployed on AWS, demonstrating containerization, Kubern
 `AWS` `Docker` `Kubernetes` `Terraform` `GitHub Actions` `FastAPI` `PostgreSQL`
 
 ---
-
 ### 📊 GitHub Statistics
 
 <p align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=Aagaman-kc&show_icons=true&theme=tokyonight&hide_border=true" />
-  <img width="49%" src="https://streak-stats.demolab.com/?user=Aagaman-kc&theme=tokyonight&hide_border=true" />
+  <img src="https://github-readme-stats.vercel.app/api?username=Aagaman-kc&show_icons=true&theme=tokyonight&hide_border=true" width="49%" />
+  <img src="https://streak-stats.demolab.com?user=Aagaman-kc&theme=tokyonight&hide_border=true" width="49%" />
 </p>
 
 <p align="center">
-  <img width="45%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Aagaman-kc&layout=compact&theme=tokyonight&hide_border=true" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Aagaman-kc&layout=compact&theme=tokyonight&hide_border=true" width="49%" />
 </p>
 
 ### 📈 Contribution Graph
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Aagaman-kc&theme=tokyo-night&hide_border=true" width="100%" />
+  <img src="https://gitshine.com/graph?username=Aagaman-kc&theme=tokyo-night&hide_border=true" width="100%" />
 </p>
-
 
 ### 📫 Connect With Me
 
