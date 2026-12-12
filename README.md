@@ -1,112 +1,58 @@
-
 <div align="center">
 
-# Aagaman K.C.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,45:0e2a22,100:1f6f3f&height=200&text=Aagaman%20K.C.&fontSize=44&fontColor=e6edf3&animation=fadeIn&desc=cloud%20%C2%B7%20devops%20%C2%B7%20reliability&descSize=16&descAlignY=58&fontAlignY=32" width="100%" alt="Aagaman K.C. — cloud, devops, reliability" />
 
-### Cloud & Platform Engineering ☁️
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&pause=900&color=2EA043&center=true&vCenter=true&width=560&lines=cloud+%26+devops+engineering;kubernetes+%C2%B7+terraform+%C2%B7+gitops;site+reliability+%C2%B7+systems+that+stay+up;building+infrastructure+that+ships+itself&repeat=true" alt="cloud, devops, kubernetes, terraform, gitops, site reliability" /></a>
 
-Building cloud infrastructure, automating deployments, and exploring the systems behind reliable platforms.
+<br />
 
-[![Website](https://img.shields.io/badge/Portfolio-aagamankc.com.np-161B22?style=flat&logo=googlechrome&logoColor=white)](https://aagamankc.com.np)
-[![GitHub](https://img.shields.io/badge/GitHub-Aagaman--kc-161B22?style=flat&logo=github&logoColor=white)](https://github.com/Aagaman-kc)
-[![Email](https://img.shields.io/badge/Email-Contact-161B22?style=flat&logo=gmail&logoColor=white)](mailto:kcaagaman4@gmail.com)
+<a href="https://aagamankc.com.np"><img src="https://img.shields.io/badge/website-aagamankc.com.np-0d1117?style=for-the-badge&logo=googlechrome&logoColor=3FB950" alt="Website" /></a>
+<a href="mailto:kcaagaman4@gmail.com"><img src="https://img.shields.io/badge/email-say_hi-0d1117?style=for-the-badge&logo=gmail&logoColor=EA4335" alt="Email" /></a>
+<a href="https://github.com/Aagaman-kc"><img src="https://img.shields.io/badge/github-Aagaman--kc-0d1117?style=for-the-badge&logo=github&logoColor=c9d1d9" alt="GitHub" /></a>
+<img src="https://img.shields.io/badge/kathmandu-nepal-0d1117?style=for-the-badge&logo=googlemaps&logoColor=3FB950" alt="Kathmandu, Nepal" />
 
-📍 Nepal
+<br /><br />
+
+<sub><code>utc+05:45</code> · <code>status</code> online · <code>open_to</code> cloud / devops / sre roles</sub>
 
 </div>
 
----
-
-## About
-
-I'm an aspiring **Cloud & Platform Engineer** interested in building scalable infrastructure, cloud-native applications, and reliable deployment workflows.
-
-My focus is on combining cloud platforms, containers, Infrastructure as Code, and automation to make software delivery more reliable.
-
-**Currently exploring:** Platform Engineering · Kubernetes · Cloud Infrastructure · DevOps
-
----
-
-## Tech Stack
-
-**Cloud & Infrastructure**
-
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=FF9900)
-![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
-![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white)
-
-**Containers & Platform Engineering**
-
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![k3s](https://img.shields.io/badge/k3s-FFC61C?style=flat-square&logo=k3s&logoColor=black)
-![Helm](https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white)
-![Argo CD](https://img.shields.io/badge/Argo_CD-EF7B4D?style=flat-square&logo=argo&logoColor=white)
-
-**Programming & Backend**
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
-![DRF](https://img.shields.io/badge/Django_REST-A30000?style=flat-square&logo=django&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-
-**Automation & Observability**
-
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
-
----
-
-## Featured Projects
-
-### ☁️ CloudForge
-**Self-Service Cloud Deployment & Reliability Platform**
-
-A platform engineering project exploring self-service infrastructure, Kubernetes deployments, GitOps workflows, reliability checks, and observability.
-
-`FastAPI` `Kubernetes` `Terraform` `Argo CD` `Helm` `Prometheus` `Grafana`
-
-[View Repository →](https://github.com/Aagaman-kc/CloudForge-Self-Service-Cloud-Deployment-Reliability-Platform)
-
-### ⚡ TaskFlow
-**Full-Stack DevOps on AWS**
-
-A full-stack application demonstrating cloud deployment, Docker containerization, Kubernetes orchestration, Infrastructure as Code, and automated CI/CD.
-
-`AWS` `Docker` `Kubernetes` `Terraform` `GitHub Actions` `FastAPI` `PostgreSQL`
-
-[View Repository →](https://github.com/Aagaman-kc/TaskFlow-FullStack-DevOps-on-AWS)
-
----
-
-## GitHub Metrics
+<br />
 
 <div align="center">
-
-<img src="./github-metrics.svg" alt="GitHub Metrics" width="100%">
-
+<img src="./assets/terminal.svg" width="100%" alt="Terminal session — cloud and devops engineer focused on kubernetes, terraform, gitops, and observability" />
 </div>
 
-## Contribution Activity
+<br />
+
+<h2 align="center"><code>~/projects</code></h2>
+
+| <sub>01</sub> CloudForge | <sub>02</sub> TaskFlow |
+|:--|:--|
+| self-service cloud deploys · gitops · reliability | full-stack app, shipped to aws end to end |
+| `FastAPI` `Kubernetes` `Terraform` `Argo CD` | `AWS` `Docker` `Terraform` `GitHub Actions` |
+| [open repo →](https://github.com/Aagaman-kc/CloudForge-Self-Service-Cloud-Deployment-Reliability-Platform) | [open repo →](https://github.com/Aagaman-kc/TaskFlow-FullStack-DevOps-on-AWS) |
+
+<br />
+
+<h2 align="center"><code>~/toolkit</code></h2>
 
 <div align="center">
-
-<img src="https://raw.githubusercontent.com/Aagaman-kc/Aagaman-kc/output/github-contribution-grid-snake-dark.svg" alt="Animated GitHub contribution snake" width="100%">
-
+<img src="https://skillicons.dev/icons?i=aws,azure,terraform,docker,kubernetes,githubactions,linux,python,fastapi,django,postgres,prometheus,grafana,bash&theme=dark&perline=7" alt="AWS, Azure, Terraform, Docker, Kubernetes, GitHub Actions, Linux, Python, FastAPI, Django, PostgreSQL, Prometheus, Grafana, Bash" />
 </div>
 
----
+<br />
 
-## Connect
-
-- 🌐 **Website:** [aagamankc.com.np](https://aagamankc.com.np)
-- 📧 **Email:** [kcaagaman4@gmail.com](mailto:kcaagaman4@gmail.com)
-- 💻 **GitHub:** [github.com/Aagaman-kc](https://github.com/Aagaman-kc)
+<h2 align="center"><code>~/telemetry</code></h2>
 
 <div align="center">
-
-*Learning by building. Growing through automation. Engineering for reliability.*
-
+<img src="./github-metrics.svg" width="640" alt="GitHub telemetry" />
 </div>
+
+<br />
+
+<div align="center">
+<sub>learning by building · automating the boring · engineering for uptime</sub>
+</div>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&section=footer&color=0:1f6f3f,55:0e2a22,100:0d1117&height=120" width="100%" alt="" />
