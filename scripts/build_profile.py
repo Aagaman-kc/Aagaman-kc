@@ -1,72 +1,84 @@
 #!/usr/bin/env python3
-"""Generate Aagaman's profile artwork - minimal creative theme.
-
-Focuses on: excellent project cards (CloudForge/TaskFlow),
-minimal header/pulse, light/dark adaptive. Standard library only.
-"""
-
 import json
 import math
 import os
-import random
+import re
+import subprocess
 import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-NPT = timezone(timedelta(hours=5, minutes=45))
-LOGIN = os.environ.get("GITHUB_LOGIN", "Aagaman-kc")
-TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSET_DIR = os.path.join(ROOT, "assets")
+README = os.path.join(ROOT, "README.md")
+LOGIN = os.environ.get("GITHUB_LOGIN", "Aagaman-kc")
 
-SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
-MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace"
+MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
-# A unique, warm palette inspired by sunrise over the Himalayas
-# and coded-in energy. Personal to Aagaman K.C.
-THEMES = {
-    "dark": {
-        "bg": "#0e1117",
-        "bg1": "#1e223b",
-        "bg2": "#2d1b4e",
-        "card": "#161b2e",
-        "edge": "#3a4a6e",
-        "text": "#e4e6eb",
-        "muted": "#787c8e",
-        "faint": "#575d75",
-        "tile": "#1a223b",
-        "deep": "#0d1117",
-        "open": "#f9a8d4",   # sunrise pink accent
-        "glow1": "#fb923c",  # warm orange
-        "glow2": "#a855f7",  # vibrant purple
-        "accents": ["#fb923c", "#a855f7", "#e94dae", "#fb7130", "#fcd34d", "#f87171"],
-    },
-    "light": {
-        "bg": "#f8f9fa",
-        "bg1": "#e0e7ff",
-        "bg2": "#fde3f9",
-        "card": "#ffffff",
-        "edge": "#e2e8f0",
-        "text": "#1e293b",
-        "muted": "#64748b",
-        "faint": "#94a3b8",
-        "tile": "#f1f5f9",
-        "deep": "#0f172a",
-        "open": "#0891b2",
-        "glow1": "#14b8a6",
-        "glow2": "#8b5cf6",
-        "accents": ["#14b8a6", "#8b5cf6", "#ec4899", "#f97316", "#fcd34d", "#10b981"],
-    },
+NAME = "Aagaman K.C."
+ROLE = "Aspiring Cloud & Platform Engineer"
+LOCATION = "Nepal"
+WEBSITE = "https://aagamankc.com.np"
+EMAIL = "kcaagaman4@gmail.com"
+GITHUB_URL = "https://github.com/Aagaman-kc"
+
+TECHS = ["AWS", "Azure", "Terraform", "Docker", "Kubernetes", "k3s", "Helm",
+         "Argo CD", "Python", "FastAPI", "Django", "Django REST Framework",
+         "PostgreSQL", "GitHub Actions", "Prometheus", "Grafana"]
+
+PROJECTS = [
+    ("CloudForge", "https://github.com/Aagaman-kc/CloudForge-Self-Service-Cloud-Deployment-Reliability-Platform", "self-service cloud deployment | gitops | reliability"),
+    ("TaskFlow", "https://github.com/Aagaman-kc/TaskFlow-FullStack-DevOps-on-AWS", "full-stack devops on aws"),
+]
+
+WINDOW_DAYS = 90
+
+EXCLUDE_DIRS = {".git", ".github", ".venv", "node_modules", "vendor", "dist", "build", "__pycache__", "site-packages", ".tox", ".mypy_cache", ".pytest_cache"}
+EXCLUDE_EXT = {"md", "rst", "txt", "yaml", "yml", "toml", "ini", "cfg", "json", "lock", "sum"}
+EXCLUDE_NAMES = {"LICENSE", "LICENSE.md", "COPYING", "Dockerfile.lock"}
+EXT_LANG = {
+    "py": "Python", "pyi": "Python",
+    "js": "JavaScript", "jsx": "JavaScript", "mjs": "JavaScript", "cjs": "JavaScript",
+    "ts": "TypeScript", "tsx": "TypeScript",
+    "go": "Go",
+    "rs": "Rust",
+    "java": "Java",
+    "c": "C", "cc": "C++", "cpp": "C++", "h": "C", "hpp": "C++",
+    "cs": "C#",
+    "rb": "Ruby",
+    "php": "PHP",
+    "swift": "Swift",
+    "kt": "Kotlin",
+    "sql": "SQL",
+    "tf": "Terraform", "hcl": "Terraform",
+    "sh": "Shell", "bash": "Shell",
 }
 
-RECENT_WEIGHTS = [1.0, 0.82, 0.67, 0.55, 0.45, 0.37, 0.3, 0.25]
-LANG_LABEL = {
-    "HCL": "Terraform",
-    "Dockerfile": "Docker",
-    "Jupyter Notebook": "Jupyter",
-    "PLpgSQL": "SQL",
-    "Makefile": "Make",
-    "SCSS": "SCSS",
+THEMES = {
+    "dark": {
+        "bg": "#101B25",
+        "panel": "#182832",
+        "line": "#2b3d4d",
+        "ink": "#E9F0E9",
+        "muted": "#A7B8B7",
+        "grid": "#1a2b3a",
+        "glyph": "#7BD8C0",
+        "wave": "#7BD8C0",
+        "amber": "#E8B66D",
+        "lav": "#D7A8E8",
+    },
+    "light": {
+        "bg": "#E9F0E9",
+        "panel": "#FFFFFF",
+        "line": "#c3d4d0",
+        "ink": "#101B25",
+        "muted": "#A7B8B7",
+        "grid": "#dde9e6",
+        "glyph": "#101B25",
+        "wave": "#101B25",
+        "amber": "#E8B66D",
+        "lav": "#D7A8E8",
+    },
 }
 
 
@@ -74,421 +86,271 @@ def esc(value):
     return str(value).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def fmt(value):
-    return f"{int(value):,}"
+def txt(x, y, content, theme, size, fill, anchor="start", ls="0", weight="400", family=MONO):
+    return ('<text x="%s" y="%s" text-anchor="%s" font-family="%s" font-size="%s" font-weight="%s" letter-spacing="%s" fill="%s">%s</text>'
+            % (x, y, anchor, family, size, weight, ls, fill, esc(content)))
 
 
-def mix(first, second, ratio):
-    a = tuple(int(first[i : i + 2], 16) for i in (1, 3, 5))
-    b = tuple(int(second[i : i + 2], 16) for i in (1, 3, 5))
-    return "#%02x%02x%02x" % tuple(round(x + (y - x) * ratio) for x, y in zip(a, b))
+def line_el(x1, y1, x2, y2, color, sw=1):
+    return '<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s"/>' % (x1, y1, x2, y2, color, sw)
 
 
-def css(theme, cycle_fill=False, cycle_stroke=False):
+def rect_el(x, y, w, h, r, fill, stroke=None, sw=1, dash=None):
+    s = '<rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s"' % (x, y, w, h, r, fill)
+    if stroke is not None:
+        s += ' stroke="%s" stroke-width="%s"' % (stroke, sw)
+    if dash is not None:
+        s += ' stroke-dasharray="%s"' % dash
+    return s + "/>"
+
+
+def circle_el(cx, cy, r, fill=None, stroke=None, sw=1, dash=None):
+    s = '<circle cx="%s" cy="%s" r="%s"' % (cx, cy, r)
+    if fill is not None:
+        s += ' fill="%s"' % fill
+    if stroke is not None:
+        s += ' stroke="%s" stroke-width="%s"' % (stroke, sw)
+    if dash is not None:
+        s += ' stroke-dasharray="%s"' % dash
+    return s + "/>"
+
+
+def ellipse_el(cx, cy, rx, ry, fill=None, stroke=None, sw=1):
+    s = '<ellipse cx="%s" cy="%s" rx="%s" ry="%s"' % (cx, cy, rx, ry)
+    if fill is not None:
+        s += ' fill="%s"' % fill
+    if stroke is not None:
+        s += ' stroke="%s" stroke-width="%s"' % (stroke, sw)
+    return s + "/>"
+
+
+def polyline_el(points, fill, stroke, sw):
+    return '<polyline points="%s" fill="%s" stroke="%s" stroke-width="%s"/>' % (points, fill, stroke, sw)
+
+
+def language_of_path(path):
+    p = path.replace("\\", "/")
+    parts = [seg for seg in p.split("/") if seg not in ("", ".")]
+    for seg in parts:
+        if seg in EXCLUDE_DIRS:
+            return None
+    if not parts:
+        return None
+    base = parts[-1]
+    if base in EXCLUDE_NAMES:
+        return None
+    for seg in parts[:-1]:
+        if seg.endswith((".md", ".rst", ".txt")):
+            return None
+    if base.endswith((".md", ".rst", ".txt")):
+        return None
+    if base in ("Dockerfile", "Dockerfile.dev", "Dockerfile.prod"):
+        return "Docker"
+    if base == "Makefile" or base.endswith(".mk"):
+        return "Make"
+    if "." not in base:
+        return None
+    ext = base.rsplit(".", 1)[-1].lower()
+    if ext in EXCLUDE_EXT:
+        return None
+    return EXT_LANG.get(ext)
+
+
+def git_out(args, cwd=None, check=True):
+    proc = subprocess.run(["git"] + args, capture_output=True, text=True, cwd=cwd)
+    if check and proc.returncode != 0:
+        raise RuntimeError(proc.stderr.strip() or "git failed")
+    return proc.stdout
+
+
+def discover_repo_paths():
+    paths = []
+    env = os.environ.get("AAGAMAN_REPO_DIRS", "")
+    if env:
+        for p in env.split(os.pathsep):
+            if p and p not in paths:
+                paths.append(p)
+    parent = os.path.dirname(ROOT)
+    if os.path.isdir(parent):
+        for name in sorted(os.listdir(parent)):
+            p = os.path.join(parent, name)
+            if os.path.isdir(os.path.join(p, ".git")):
+                url = git_out(["remote", "get-url", "origin"], cwd=p, check=False).strip()
+                if url and re.search(r"github\.com/%s/" % re.escape(LOGIN), url):
+                    if p not in paths:
+                        paths.append(p)
+    if os.path.isdir(os.path.join(ROOT, ".git")) and ROOT not in paths:
+        paths.append(ROOT)
+    return paths
+
+
+def collect_local(paths):
+    counts = {}
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%d")
+    for path in paths:
+        try:
+            out = git_out(["-C", path, "log", "--since=" + cutoff, "--name-only", "--pretty=format:@@%H"])
+        except Exception:
+            continue
+        files = []
+        current = []
+        for line in out.splitlines():
+            if line.startswith("@@"):
+                files.extend(current)
+                current = []
+            elif line.strip():
+                current.append(line.strip())
+        files.extend(current)
+        for f in set(files):
+            lang = language_of_path(f)
+            if lang is not None:
+                counts[lang] = counts.get(lang, 0) + 1
+    return counts
+
+
+def api_get(path, token):
+    req = urllib.request.Request("https://api.github.com" + path,
+                                 headers={"Authorization": "Bearer " + token,
+                                          "Accept": "application/vnd.github+json",
+                                          "User-Agent": "profile-build"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.load(resp)
+
+
+def collect_api():
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if not token:
+        raise RuntimeError("token required")
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    counts = {}
+    repos = api_get("/users/%s/repos?per_page=100" % LOGIN, token)
+    for repo in repos:
+        if repo.get("fork"):
+            continue
+        name = repo["name"]
+        try:
+            commits = api_get("/repos/%s/%s/commits?since=%s&per_page=100" % (LOGIN, name, cutoff), token)
+        except Exception:
+            continue
+        for commit in commits[:15]:
+            try:
+                detail = api_get("/repos/%s/%s/commits/%s" % (LOGIN, name, commit["sha"]), token)
+            except Exception:
+                continue
+            for f in detail.get("files", []):
+                lang = language_of_path(f.get("filename", ""))
+                if lang is not None:
+                    counts[lang] = counts.get(lang, 0) + 1
+    return counts
+
+
+def collect_activity():
+    counts = None
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        try:
+            counts = collect_api()
+        except Exception as exc:
+            print("warning: GitHub API collection failed (%s); using local git" % exc, file=sys.stderr)
+    if counts is None:
+        counts = collect_local(discover_repo_paths())
+    ordered = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    return [{"name": n, "files": c} for n, c in ordered]
+
+
+def wave_y(i):
+    return int(round(7 * math.sin(i * 0.55) + 4 * math.sin(i * 0.21) + 1.5 * math.sin(i * 1.3)))
+
+
+def render_svg(theme):
     p = THEMES[theme]
-    accents = p["accents"]
-    parts = [
-        f".sans{{font-family:{SANS}}}",
-        f".mono{{font-family:{MONO}}}",
-        "@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}",
-        "@keyframes fade{from{opacity:0}to{opacity:1}}",
-        "@keyframes twinkle{0%,100%{opacity:.12}50%{opacity:.85}}",
-        "@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(16px,-18px)}100%{transform:translate(0,0)}}",
-        "@keyframes halo{0%{opacity:.6;transform:scale(1)}70%{opacity:0;transform:scale(3)}100%{opacity:0;transform:scale(3)}}",
-        "@keyframes cyc{0%{opacity:0}6%{opacity:1}27%{opacity:1}34%{opacity:0}100%{opacity:0}}",
-        "@keyframes grow{to{transform:scaleX(1)}}",
-        ".r{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}",
-        ".f{opacity:0;animation:fade 1s ease forwards}",
-        ".au{animation:drift 17s ease-in-out infinite}",
-        ".halo{transform-box:fill-box;transform-origin:center;animation:halo 3s ease-out infinite}",
-        ".w{opacity:0;animation:cyc 14s ease-in-out infinite}",
-        ".grow{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:grow .8s cubic-bezier(.2,.7,.2,1) forwards}",
+    W = 840
+    H = 300
+    parts = []
+    parts.append('<?xml version="1.0" encoding="UTF-8"?>')
+    parts.append('<svg xmlns="http://www.w3.org/2000/svg" width="840" height="300" viewBox="0 0 840 300" role="img" aria-label="INFRASTRUCTURE PULSE system topology">')
+    parts.append('<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="%s"/></pattern></defs>' % esc(p["grid"]))
+    parts.append(rect_el(0, 0, W, H, 20, p["bg"]))
+    parts.append('<rect x="0" y="0" width="840" height="300" fill="url(#grid)"/>')
+    parts.append(txt(36, 42, "INFRASTRUCTURE PULSE", theme, 16, p["ink"], ls="3"))
+    parts.append(txt(804, 42, "SYSTEM TOPOLOGY", theme, 9, p["muted"], anchor="end", ls="1.5"))
+    parts.append(line_el(36, 56, 804, 56, p["line"]))
+    panels = [
+        (36, 64, 246, 150, "CLOUD CONTROL", "AWS | Azure"),
+        (297, 64, 246, 150, "KUBERNETES", "Kubernetes | k3s"),
+        (554, 64, 250, 150, "GITOPS / OBS", "Argo CD | Prometheus | Grafana"),
     ]
-    if cycle_fill:
-        stops = "".join(
-            f"{round(i * 100 / len(accents), 2)}%{{fill:{color}}}"
-            for i, color in enumerate(accents)
-        )
-        parts.append(f"@keyframes hue{{{stops}100%{{fill:{accents[0]}}}}}")
-        for i in range(len(accents)):
-            delay = f";animation-delay:-{round(i * 72 / len(accents), 2)}s" if i else ""
-            parts.append(f".c{i}{{animation:hue 72s linear infinite{delay}}}")
-    if cycle_stroke:
-        stops = "".join(
-            f"{round(i * 100 / len(accents), 2)}%{{stroke:{color}}}"
-            for i, color in enumerate(accents)
-        )
-        parts.append(f"@keyframes hues{{{stops}100%{{stroke:{accents[0]}}}}}")
-        for i in range(len(accents)):
-            delay = f";animation-delay:-{round(i * 72 / len(accents), 2)}s" if i else ""
-            parts.append(f".s{i}{{animation:hues 72s linear infinite{delay}}}")
-    return "".join(parts)
+    for (px, py, pw, ph, label, sub) in panels:
+        parts.append(rect_el(px, py, pw, ph, 14, p["panel"], stroke=p["line"]))
+        mid = int(px + pw / 2)
+        parts.append(txt(mid, py + 126, label, theme, 11, p["ink"], anchor="middle", ls="1"))
+        parts.append(txt(mid, py + 142, sub, theme, 8, p["muted"], anchor="middle", ls="1"))
+        cx = mid
+        if label == "CLOUD CONTROL":
+            parts.append(ellipse_el(cx, 118, 30, 15, stroke=p["glyph"], sw=1.5))
+            parts.append(ellipse_el(cx - 26, 131, 18, 11, stroke=p["glyph"], sw=1.5))
+            parts.append(ellipse_el(cx + 26, 131, 18, 11, stroke=p["glyph"], sw=1.5))
+        elif label == "KUBERNETES":
+            parts.append(circle_el(cx, 118, 13, fill=p["glyph"]))
+            parts.append(circle_el(cx, 118, 24, stroke=p["glyph"], dash="4 4"))
+            parts.append(circle_el(cx, 118, 34, stroke=p["glyph"], dash="2 6"))
+        else:
+            xs = [cx - 35, cx, cx + 35]
+            for dx in xs:
+                parts.append(circle_el(dx, 118, 5, fill=p["glyph"]))
+            parts.append(line_el(xs[0], 118, xs[1], 118, p["glyph"]))
+            parts.append(line_el(xs[1], 118, xs[2], 118, p["glyph"]))
+    n = 56
+    step = (804 - 36) / (n - 1)
+    pts = []
+    for i in range(n):
+        x = 36 + step * i
+        y = 276 + wave_y(i)
+        pts.append("%.1f,%.1f" % (x, y))
+    parts.append(polyline_el(" ".join(pts), "none", p["wave"], 1.5))
+    dot_colors = [p["glyph"], p["amber"], p["lav"]]
+    for idx, x in enumerate((200, 420, 640)):
+        i = int(round((x - 36) / step))
+        if i < 0 or i > n - 1:
+            continue
+        parts.append(circle_el(x, 276 + wave_y(i) + 7, 2.5, fill=dot_colors[idx % len(dot_colors)]))
+    parts.append(txt(36, 292, "LAST 90 DAYS", theme, 8, p["muted"], ls="1"))
+    parts.append(txt(804, 292, "CloudForge | TaskFlow", theme, 8, p["muted"], anchor="end", ls="1"))
+    parts.append('</svg>')
+    return "\n".join(parts) + "\n"
 
 
-def shell(theme, width, height, label, body, radius=12, extra_css=""):
-    p = THEMES[theme]
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" aria-label="{esc(label)}">'
-        f"<style>{css(theme, cycle_fill=True, cycle_stroke=True)}{extra_css}</style>"
-        f"<defs>"
-        f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
-        f'<stop offset="0" stop-color="{p["bg"]}"/>'
-        f'<stop offset=".55" stop-color="{p["bg1"]}"/>'
-        f'<stop offset="1" stop-color="{p["bg2"]}"/>'
-        f"</linearGradient>"
-        f'<linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="{p["accents"][0]}"/>'
-        f'<stop offset=".5" stop-color="{p["accents"][1]}"/>'
-        f'<stop offset="1" stop-color="{p["accents"][3]}"/>'
-        f"</linearGradient>"
-        f'<clipPath id="clip"><rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="{radius}"/></clipPath>'
-        f"</defs>"
-        f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="{radius}" fill="url(#bg)" stroke="{p["edge"]}"/>'
-        f"{body}</svg>"
-    )
+LANG_MARKER_RE = re.compile(r"<!-- pulse:languages -->[\s\S]*?<!-- /pulse:languages -->")
 
 
-def dot_pattern(theme, step=20, opacity=0.5):
-    p = THEMES[theme]
-    return (
-        f'<pattern id="pdot" width="{step}" height="{step}" patternUnits="userSpaceOnUse">'
-        f'<circle cx="1" cy="1" r="1" fill="{p["faint"]}" opacity=".28"/>'
-        f"</pattern>"
-        f'<rect width="100%" height="100%" fill="url(#pdot)" opacity="{opacity}"/>'
-    )
-
-
-# ── Project cards (the star element) ─────────────────────────────────
-
-PROJECTS = [
-    {
-        "key": "cloudforge",
-        "index": "01",
-        "kind": "PLATFORM",
-        "name": "CloudForge",
-        "desc": "self-service cloud deploys · gitops · reliability",
-        "chips": ["FastAPI", "Kubernetes", "Terraform", "Argo CD"],
-        "motif": "cube",
-    },
-    {
-        "key": "taskflow",
-        "index": "02",
-        "kind": "FULL-STACK",
-        "name": "TaskFlow",
-        "desc": "full-stack app on aws · end-to-end delivery",
-        "chips": ["AWS", "Docker", "Terraform", "Actions"],
-        "motif": "flow",
-    },
-]
-
-
-def chip_row(chips, x, y, p, accent):
-    out = []
-    cx = x
-    for label in chips:
-        cw = round(10 + len(label) * 5.0, 1)
-        out.append(
-            f'<rect x="{cx}" y="{y}" width="{cw}" height="13" rx="5" fill="{p["card"]}" stroke="{p["edge"]}"/>'
-        )
-        out.append(
-            f'<text x="{cx + cw/2}" y="{y + 9}" text-anchor="middle" '
-            f'class="mono" font-size="7.5" fill="{p["muted"]}">{label}</text>'
-        )
-        cx += cw + 3
-    return "".join(out)
-
-
-def motif_cube(theme, acc, cx, cy):
-    """Draw an abstract 3D cube motif."""
-    A, B = 22, 11
-    H = 18
-    top = f"{cx},{cy-H} {cx+A},{cy+B-H} {cx},{cy+2*B-H} {cx-A},{cy+B-H}"
-    left = f"{cx-A},{cy+B-H} {cx},{cy+2*B-H} {cx},{cy+2*B} {cx-A},{cy+B}"
-    right = f"{cx},{cy+2*B-H} {cx+A},{cy+B-H} {cx+A},{cy+B} {cx},{cy+2*B}"
-    # three faces with subtle shading
-    body = []
-    body.append(f'<polygon points="{left}" fill="{mix(acc[1], THEMES[theme]["card"], .55)}"/>')
-    body.append(f'<polygon points="{right}" fill="{mix(acc[1], "#0a0f1a" if theme == "dark" else THEMES[theme]["deep"], .35)}"/>')
-    body.append(f'<polygon points="{top}" fill="{acc[1]}" class="c1"/>')
-    # small orbit dot above
-    body.append(
-        f'<circle cx="{cx}" cy="{cy - 30}" r="2" fill="{acc[3]}" class="c3">'
-        f'<animateMotion dur="22s" repeatCount="infinite" '
-        f'path="M {cx-60},{cy-30} a 50,15 0 1,0 100,0 a 50,15 0 1,0 -100,0"/>'
-        f'</circle>'
-    )
-    return "".join(body)
-
-
-def motif_flow(theme, acc, cx, cy):
-    """Draw flowing pipeline motif."""
-    colors = [acc[0], acc[3], acc[1]]
-    parts = []
-    for idx, color in enumerate(colors):
-        y = 40 + idx * 16
-        parts.append(
-            f'<path d="M 296,{y} C 332,{y} 320,{y+12} 356,{y+12} '
-            f' C 380,{y+20} 398,{y+20}" fill="none" stroke="{color}" '
-            f'stroke-width="1" opacity=".5"/>'
-        )
-        parts.append(
-            f'<circle cx="296" cy="{y+6}" r="2.5" fill="{color}" '
-            f'style="animation:drift 8s ease-in-out {idx*2}s infinite"/>'
-        )
-        parts.append(f'<circle cx="398" cy="{y+6}" r="2.5" fill="{color}"/>')
-    return "".join(parts)
-
-
-def build_card(theme, project):
-    p = THEMES[theme]
-    acc = p["accents"]
-    w, h = 410, 132
-    accent = acc[1] if project["motif"] == "cube" else acc[3]
-    body = [f'<g clip-path="url(#clip)">']
-    body.append(dot_pattern(theme, step=16, opacity=0.55 if theme == "dark" else 0.65))
-    # index label
-    body.append(
-        f'<text x="20" y="22" class="mono" font-size="8" letter-spacing="2.4" '
-        f'fill="{accent}">{project["index"]} / {project["kind"]}</text>'
-    )
-    # name
-    body.append(
-        f'<text x="20" y="48" class="sans" font-size="18" font-weight="600" fill="{p["text]}">{project["name"]}</text>'
-    )
-    # desc
-    body.append(
-        f'<text x="20" y="68" class="sans" font-size="9.5" fill="{p["muted]}">{project["desc"]}</text>'
-    )
-    # chips: two rows of two
-    body.append(chip_row(project["chips"][:2], 22, 84, p, accent))
-    body.append(chip_row(project["chips"][2:], 22, 106, p, accent))
-    # motif
-    cx, cy = 330, 70
-    if project["motif"] == "cube":
-        body.append(motif_cube(theme, acc, cx, cy))
+def update_readme(langs):
+    with open(README, encoding="utf-8") as f:
+        text = f.read()
+    if langs:
+        line = " | ".join("%s (%d)" % (l["name"], l["files"]) for l in langs)
     else:
-        body.append(motif_flow(theme, acc, cx, cy))
-    body.append(f'</g>')
-    return shell(theme, w, h, project["name"], "".join(body), radius=12)
+        line = "no recent activity"
+    new = "<!-- pulse:languages -->%s<!-- /pulse:languages -->" % line
+    text, count = LANG_MARKER_RE.subn(new, text, count=1)
+    if count != 1:
+        raise SystemExit("README language markers not found")
+    with open(README, "w", encoding="utf-8") as f:
+        f.write(text)
 
-
-# ── Pulse (compact stats bar) ─────────────────────────────────────────
-
-
-def build_pulse(theme, stats):
-    p = THEMES[theme]
-    acc = p["accents"]
-    w, h = 840, 140
-    today = datetime.now(NPT).date()
-    parts = []
-    # tiny title
-    parts.append(f'<text x="20" y="24" class="sans" font-size="9" letter-spacing="2" fill="{acc[1]}">GITHUB PULSE</text>')
-    parts.append(f'<text x="820" y="24" text-anchor="end" class="mono" font-size="7.5" letter-spacing="1.5" fill="{p["muted]}">SYNCED {today.strftime("%Y.%m.%d")}</text>')
-    # streak row
-    parts.append(f'<text x="20" y="58" class="mono" font-size="7.5" letter-spacing="1.5" fill="{p["muted]}">STREAK</text>')
-    parts.append(f'<text x="120" y="58" class="sans" font-size="22" font-weight="600" fill="{p["text]}">{fmt(stats["current_streak"])}</text>')
-    parts.append(f'<text x="150" y="58" class="mono" font-size="7" fill="{p["faint]}">days</text>')
-    parts.append(f'<text x="200" y="58" class="mono" font-size="7.5" letter-spacing="1.5" fill="{p["muted]}">LONGEST</text>')
-    parts.append(f'<text x="300" y="58" class="sans" font-size="22" font-weight="600" fill="{p["text]}">{fmt(stats["longest_streak"])}</text>')
-    # contributions + followers side
-    parts.append(f'<text x="200" y="84" class="mono" font-size="7.5" letter-spacing="1.3" fill="{p["muted]}">CONTRIB</text>')
-    parts.append(f'<text x="320" y="84" class="sans" font-size="22" font-weight="600" fill="{p["text]}">{fmt(stats["contributions"])}</text>')
-    parts.append(f'<text x="200" y="108" class="mono" font-size="7.5" letter-spacing="1.3" fill="{p["muted]}">FOLLOWERS</text>')
-    parts.append(f'<text x="320" y="108" class="sans" font-size="22" font-weight="600" fill="{p["text]}">{fmt(stats["followers"])}</text>')
-    # language mini-bar
-    parts.append(f'<text x="20" y="120" class="mono" font-size="7" letter-spacing="1" fill="{acc[1]}">RECENT LANG</text>')
-    lang = stats["languages"][:4]
-    if lang:
-        total_pct = sum(s["pct"] for s in lang) or 100
-        cursor = 20
-        gap = 2
-        usable = 200 - gap * (len(lang) - 1)
-        for i, s in enumerate(lang):
-            seg_w = round(usable * s["pct"] / total_pct, 1)
-            parts.append(
-                f'<rect x="{round(cursor,1)}" y="124" width="{seg_w}" height="4" '
-                f'fill="{acc[i%4]}" opacity=".9"/>'
-            )
-            parts.append(
-                f'<text x="{round(cursor+seg_w/2+3,1)}" y="132" class="sans" font-size="7.5" fill="{p["muted]}">{s["name"]}</text>'
-            )
-            parts.append(
-                f'<text x="{round(cursor+seg_w-3,1)}" y="132" class="mono" font-size="7" fill="{p["faint]}" text-anchor="end">{s["pct"]}%</text>'
-            )
-            cursor += seg_w + gap
-    return "".join(parts)
-
-
-# ── Header (minimal, just name + role) ───────────────────────────────
-
-
-def header_body(theme):
-    p = THEMES[theme]
-    acc = p["accents"]
-    w, h = 840, 160
-    parts = []
-    # subtle gradient background rect already in shell; just add some accent elements
-    # sunrise-inspired horizontal line at y=80
-    parts.append(
-        f'<line x1="40" y1="80" x2="{w-40}" y2="80" stroke="{acc[1]}" stroke-width="1.5" opacity=".6"/>'
-    )
-    # name
-    parts.append(
-        f'<text x="44" y="44" class="sans" font-size="38" font-weight="700" letter-spacing="-1" fill="url(#ink)">Aagaman K.C.</text>'
-    )
-    # role line
-    parts.append(
-        f'<text x="44" y="78" class="mono" font-size="14" letter-spacing="2" fill="{p["muted]}">SRE · DevOps · Cloud · Kathmandu · UTC+05:45</text>'
-    )
-    # small open roles tag
-    parts.append(
-        f'<text x="44" y="102" class="mono" font-size="11" letter-spacing="1.5" fill="{acc[3]}">OPEN TO CLOUD / DEVOPS / SRE</text>'
-    )
-    return "".join(parts)
-
-
-# ── Main ──────────────────────────────────────────────────────────────
 
 def main():
+    langs = collect_activity()
     os.makedirs(ASSET_DIR, exist_ok=True)
-    if "--mock" in sys.argv or not TOKEN:
-        # generate mock stats for preview
-        rng = random.Random(17)
-        today = datetime.now(NPT).date()
-        counts = []
-        for day in range(84):
-            c = int(rng.random() * 5 + (day // 7))
-            if day % 7 in (5, 6):
-                c = 0
-            counts.append(c)
-        current = longest = 0
-        run = 0
-        for i in range(83, -1, -1):
-            if counts[i] > 0:
-                run += 1
-                current = max(current, run)
-            else:
-                run = 0
-        for i in range(84):
-            if counts[i] > 0:
-                run += 1
-                longest = max(longest, run)
-            else:
-                run = 0
-        languages = [
-            {"name": "Go", "pct": 33},
-            {"name": "Rust", "pct": 28},
-            {"name": "Python", "pct": 22},
-            {"name": "Bash", "pct": 17},
-        ]
-        stats = {
-            "current_streak": current,
-            "longest_streak": longest,
-            "contributions": 873,
-            "followers": 5,
-        }
-        stats["languages"] = languages
+    for theme in ("dark", "light"):
+        with open(os.path.join(ASSET_DIR, "pulse-%s.svg" % theme), "w", encoding="utf-8") as f:
+            f.write(render_svg(theme))
+    update_readme(langs)
+    if langs:
+        summary = ", ".join("%s (%d)" % (l["name"], l["files"]) for l in langs)
     else:
-        try:
-            q = """query($login: String!) {
-  user(login: $login) {
-    followers { totalCount }
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
-      totalCount
-      nodes { stargazerCount }
-    }
-    recent: repositories(first: 8, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: {field: PUSHED_AT, direction: DESC}) {
-      nodes {
-        name
-        pushedAt
-        primaryLanguage { name }
-        languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
-          edges { size node { name } }
-        }
-      }
-    }
-    contributionsCollection {
-      contributionCalendar {
-        totalContributions
-        weeks { contributionDays { date contributionCount } }
-      }
-    }
-  }
-}"""
-            payload = json.dumps({"query": q, "variables": {"login": LOGIN}}).encode("utf-8")
-            req = urllib.request.Request(
-                "https://api.github.com/graphql",
-                data=payload,
-                headers={"Authorization": f"bearer {TOKEN}", "Content-Type": "application/json", "User-Agent": f"{LOGIN}-pulse"},
-            )
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                data = json.load(resp)
-            # minimal parse
-            user = data["data"]["user"]
-            stats = {
-                "current_streak": 0,
-                "longest_streak": 0,
-                "contributions": user["contributionsCollection"]["contributionCalendar"]["totalContributions"],
-                "followers": user["followers"]["totalCount"],
-            }
-            # languages from recent repos
-            langs = {}
-            for i, repo in enumerate(user["recent"]["nodes"]):
-                weight = RECENT_WEIGHTS[min(i, len(RECENT_WEIGHTS) - 1)]
-                for edge in repo.get("languages", {}).get("edges", []):
-                    name = LANG_LABEL.get(edge["node"]["name"], edge["node"]["name"])
-                    langs[name] = langs.get(name, 0) + weight * edge["size"] / max(1, sum(e["size"] for e in repo["languages"]["edges"]))
-            top = sorted(langs.items(), key=lambda kv: kv[1], reverse=True)[:4]
-            total_w = sum(w for _, w in top) or 1
-            stats["languages"] = [{"name": n, "pct": max(1, round(w / total_w * 100))} for n, w in top]
-        except Exception as exc:
-            print(f"fetch failed ({exc}); using mock", file=sys.stderr)
-            rng = random.Random(17)
-            today = datetime.now(NPT).date()
-            counts = []
-            for day in range(84):
-                c = int(rng.random() * 5 + (day // 7))
-                if day % 7 in (5, 6):
-                    c = 0
-                counts.append(c)
-            current = longest = run = 0
-            for i in range(83, -1, -1):
-                if counts[i] > 0:
-                    run += 1
-                    current = max(current, run)
-                else:
-                    run = 0
-            for i in range(84):
-                if counts[i] > 0:
-                    run += 1
-                    longest = max(longest, run)
-                else:
-                    run = 0
-            languages = [
-                {"name": "Go", "pct": 33},
-                {"name": "Rust", "pct": 28},
-                {"name": "Python", "pct": 22},
-                {"name": "Bash", "pct": 17},
-            ]
-            stats = {
-                "current_streak": current,
-                "longest_streak": longest,
-                "contributions": 873,
-                "followers": 5,
-                "languages": languages,
-            }
-    # generate assets
-    for theme in ("dark", "light"):
-        with open(os.path.join(ASSET_DIR, f"header-{theme}.svg"), "w", encoding="utf-8") as f:
-            f.write(header_body(theme))
-        with open(os.path.join(ASSET_DIR, f"pulse-{theme}.svg"), "w", encoding="utf-8") as f:
-            f.write(build_pulse(theme, stats))
-    for theme in ("dark", "light"):
-        for project in PROJECTS:
-            with open(os.path.join(ASSET_DIR, f"{project['key']}-{theme}.svg"), "w", encoding="utf-8") as f:
-                f.write(build_card(theme, project))
-    print("assets generated")
+        summary = "none"
+    print("generated assets/pulse-dark.svg assets/pulse-light.svg")
+    print("recent languages: %s" % summary)
 
 
 if __name__ == "__main__":
