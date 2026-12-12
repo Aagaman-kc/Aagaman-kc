@@ -23,8 +23,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
           GITHUB_LOGIN: ${{ github.repository_owner }}
-        run: |
-          python3 scripts/build_profile.py
+        run: python3 scripts/build_profile.py
 
       - name: Commit changes
         run: |
