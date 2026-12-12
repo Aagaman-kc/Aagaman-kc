@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg">
-  <img src="./assets/header-dark.svg" width="840" alt="Aagaman K.C. — cloud, devops, reliability">
+  <img src="./assets/header-dark.svg" width="840" alt="Aagaman K.C. — SRE · DevOps · Cloud, Kathmandu · UTC+05:45">
 </picture>
 
 </div>
@@ -35,7 +35,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/pulse-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/pulse-light.svg">
-  <img src="./assets/pulse-dark.svg" width="840" alt="GitHub Pulse — contribution streak and recent languages">
+  <img src="./assets/pulse-dark.svg" width="840" alt="GitHub Pulse — streak, contributions, recent languages">
 </picture>
 </div>
 
