@@ -62,19 +62,25 @@ A full-stack application deployed on AWS, demonstrating containerization, Kubern
 ### 📊 GitHub Statistics
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Aagaman-kc&show_icons=true&theme=tokyonight&hide_border=true" width="49%" />
-  <img src="https://streak-stats.demolab.com?user=Aagaman-kc&theme=tokyonight&hide_border=true" width="49%" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Aagaman-kc&layout=compact&theme=tokyonight&hide_border=true" width="49%" />
+  <a href="https://gitshine.com/stats/Aagaman-kc">
+    <img
+      src="https://gitshine.com/card/Aagaman-kc?theme=tokyonight"
+      width="100%"
+      alt="Aagaman's Animated GitHub Statistics"
+    />
+  </a>
 </p>
 
 ### 📈 Contribution Graph
 
 <p align="center">
-  <img src="https://gitshine.com/graph?username=Aagaman-kc&theme=tokyo-night&hide_border=true" width="100%" />
+  <img
+    src="https://raw.githubusercontent.com/Aagaman-kc/Aagaman-kc/output/contribution-fx.svg"
+    width="100%"
+    alt="Animated GitHub Contribution Graph"
+  />
 </p>
+
 
 ### 📫 Connect With Me
 
