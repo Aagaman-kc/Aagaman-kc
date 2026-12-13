@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="226" viewBox="0 0 840 226" role="img" aria-labelledby="stack-title stack-desc">
+<title id="stack-title">Stack and delivery surface</title>
+<desc id="stack-desc">Cloud and delivery: AWS, Azure, Terraform, Argo CD, GitHub Actions. Runtime: Kubernetes, k3s, Docker, Helm. Build and observe: Python, FastAPI, Django, Django REST Framework, PostgreSQL, Prometheus, Grafana.</desc>
+<defs>
+<pattern id="stack-dots-light" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="0.9" fill="#101B25" opacity="0.07"/></pattern>
+</defs>
+<rect x="0" y="0" width="840" height="226" rx="18" fill="#E9F0E9"/>
+<rect x="1" y="1" width="838" height="224" rx="17" fill="url(#stack-dots-light)"/>
+<rect x="0.5" y="0.5" width="839" height="225" rx="18" fill="none" stroke="#101B25" stroke-width="1" opacity="0.26"/>
+<circle cx="41" cy="38" r="3.4" fill="#B57C2E"/>
+<text x="54" y="42" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="14.5" font-weight="700" letter-spacing="2">STACK / DELIVERY SURFACE</text>
+<text x="800" y="42" fill="#5E716F" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.5" font-weight="400" text-anchor="end" letter-spacing="1.2">THREE LAYERS / ONE OPERATING LOOP</text>
+<line x1="40" y1="60" x2="800" y2="60" stroke="#101B25" stroke-width="1" opacity="0.26" stroke-linecap="butt"/>
+<line x1="206" y1="82" x2="206" y2="182" stroke="#101B25" stroke-width="0.8" opacity="0.22" stroke-linecap="butt"/>
+<circle cx="206" cy="88" r="3.2" fill="#2F907A"/>
+<circle cx="206" cy="88" r="7.2" stroke="#2F907A" stroke-width="0.7" opacity="0.24"/>
+<text x="40" y="92" fill="#5E716F" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9" font-weight="400" letter-spacing="1.2">01</text>
+<text x="68" y="92" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="12" font-weight="600" letter-spacing="1.1">CLOUD / DELIVERY</text>
+<rect x="224" y="74" width="37.25" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="233" cy="87.5" r="2" fill="#2F907A"/>
+<text x="239" y="92" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">AWS</text>
+<rect x="268.25" y="74" width="48.75" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="277.25" cy="87.5" r="2" fill="#2F907A"/>
+<text x="283.25" y="92" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">Azure</text>
+<rect x="324" y="74" width="71.75" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="333" cy="87.5" r="2" fill="#2F907A"/>
+<text x="339" y="92" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">Terraform</text>
+<rect x="402.75" y="74" width="60.25" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="411.75" cy="87.5" r="2" fill="#2F907A"/>
+<text x="417.75" y="92" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">Argo CD</text>
+<rect x="470" y="74" width="100.5" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="479" cy="87.5" r="2" fill="#2F907A"/>
+<text x="485" y="92" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">GitHub Actions</text>
+<circle cx="206" cy="134" r="3.2" fill="#B57C2E"/>
+<circle cx="206" cy="134" r="7.2" stroke="#B57C2E" stroke-width="0.7" opacity="0.24"/>
+<text x="40" y="138" fill="#5E716F" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9" font-weight="400" letter-spacing="1.2">02</text>
+<text x="68" y="138" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="12" font-weight="600" letter-spacing="1.1">RUNTIME</text>
+<rect x="224" y="120" width="77.5" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="233" cy="133.5" r="2" fill="#B57C2E"/>
+<text x="239" y="138" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">Kubernetes</text>
+<rect x="308.5" y="120" width="37.25" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="317.5" cy="133.5" r="2" fill="#B57C2E"/>
+<text x="323.5" y="138" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">k3s</text>
+<rect x="352.75" y="120" width="54.5" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="361.75" cy="133.5" r="2" fill="#B57C2E"/>
+<text x="367.75" y="138" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">Docker</text>
+<rect x="414.25" y="120" width="43" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="423.25" cy="133.5" r="2" fill="#B57C2E"/>
+<text x="429.25" y="138" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">Helm</text>
+<circle cx="206" cy="180" r="3.2" fill="#8C58A2"/>
+<circle cx="206" cy="180" r="7.2" stroke="#8C58A2" stroke-width="0.7" opacity="0.24"/>
+<text x="40" y="184" fill="#5E716F" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9" font-weight="400" letter-spacing="1.2">03</text>
+<text x="68" y="184" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="12" font-weight="600" letter-spacing="1.1">BUILD / OBSERVE</text>
+<rect x="224" y="166" width="54.5" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="233" cy="179.5" r="2" fill="#8C58A2"/>
+<text x="239" y="184" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">Python</text>
+<rect x="285.5" y="166" width="60.25" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="294.5" cy="179.5" r="2" fill="#8C58A2"/>
+<text x="300.5" y="184" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">FastAPI</text>
+<rect x="352.75" y="166" width="54.5" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="361.75" cy="179.5" r="2" fill="#8C58A2"/>
+<text x="367.75" y="184" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">Django</text>
+<rect x="414.25" y="166" width="140.75" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="423.25" cy="179.5" r="2" fill="#8C58A2"/>
+<text x="429.25" y="184" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">Django REST Framework</text>
+<rect x="562" y="166" width="77.5" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="571" cy="179.5" r="2" fill="#8C58A2"/>
+<text x="577" y="184" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">PostgreSQL</text>
+<rect x="646.5" y="166" width="77.5" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="655.5" cy="179.5" r="2" fill="#8C58A2"/>
+<text x="661.5" y="184" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">Prometheus</text>
+<rect x="731" y="166" width="60.25" height="27" rx="13.5" fill="#F5F9F3" stroke="#101B25" stroke-width="0.8" opacity="0.9"/>
+<circle cx="740" cy="179.5" r="2" fill="#8C58A2"/>
+<text x="746" y="184" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">Grafana</text>
+<line x1="40" y1="198" x2="800" y2="198" stroke="#101B25" stroke-width="0.7" opacity="0.16" stroke-linecap="butt"/>
+<text x="40" y="216" fill="#5E716F" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.5" font-weight="400" letter-spacing="1.2">SELECTED TOOLING / PROFILE CONTEXT</text>
+<text x="800" y="216" fill="#5E716F" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.5" font-weight="400" text-anchor="end" letter-spacing="1.2">SYNC 13 DEC 2026 / AUTO DAILY</text>
+</svg>
