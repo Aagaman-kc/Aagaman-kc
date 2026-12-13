@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="272" viewBox="0 0 840 272" role="img" aria-labelledby="signal-title signal-desc" data-source="github-api" data-commits="26" data-repos="4" data-touches="77" data-partial="false" data-streak="4" data-contribution-total="297" data-active-days="84" data-longest-streak="5" data-streak-through="2026-12-13">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="272" viewBox="0 0 840 272" role="img" aria-labelledby="signal-title signal-desc" data-source="local-git" data-commits="26" data-repos="4" data-touches="77" data-partial="false" data-contribution-total="297" data-active-days="84" data-longest-streak="5">
 <title id="signal-title">Recent language activity, last 90 days</title>
-<desc id="signal-desc">A compact signal board measured from files changed in public repository commits over the last 90 days. Python: 46 file touches, Terraform: 16 file touches, Docker: 5 file touches, JavaScript: 4 file touches, HTML: 2 file touches, Shell: 2 file touches, CSS: 1 file touches, PowerShell: 1 file touches. Counts are file touches, not bytes or lines. Current streak 4 days through 13 DEC 2026, 297 total contributions, 84 active days, longest streak 5. Sources: github-api and github-graphql.</desc>
+<desc id="signal-desc">A compact signal board measured from files changed in public repository commits over the last 90 days. Python: 46 file touches, Terraform: 16 file touches, Docker: 5 file touches, JavaScript: 4 file touches, HTML: 2 file touches, Shell: 2 file touches, CSS: 1 file touches, PowerShell: 1 file touches. Counts are file touches, not bytes or lines. 297 total contributions across 84 active days, longest streak 5. Sources: local-git and github-contributions-html.</desc>
 <defs>
 <pattern id="signal-dots-dark" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="0.9" fill="#A7B8B7" opacity="0.09"/></pattern>
 </defs>
@@ -16,17 +16,16 @@
 <text x="560" y="84" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" text-anchor="end" letter-spacing="1.8">FILE TOUCHES</text>
 <line x1="596" y1="76" x2="596" y2="238" stroke="#A7B8B7" stroke-width="0.7" opacity="0.16" stroke-linecap="butt"/>
 <circle cx="604" cy="91" r="2.4" fill="#7BD8C0"/>
-<text x="614" y="96" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" letter-spacing="1.4">CURRENT STREAK</text>
-<text x="614" y="138" fill="#E9F0E9" font-family="&apos;Avenir Next&apos;, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="38" font-weight="700">4</text>
-<text x="790" y="138" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="10" font-weight="400" text-anchor="end" letter-spacing="1">DAYS</text>
-<text x="614" y="156" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8" font-weight="400" letter-spacing="0.8">THROUGH 13 DEC 2026</text>
+<text x="614" y="96" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" letter-spacing="1.4">PUBLIC CALENDAR</text>
+<text x="614" y="138" fill="#E9F0E9" font-family="&apos;Avenir Next&apos;, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="38" font-weight="700">297</text>
+<text x="790" y="138" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9" font-weight="400" text-anchor="end" letter-spacing="0.8">CONTRIBUTIONS</text>
 <line x1="614" y1="166" x2="800" y2="166" stroke="#A7B8B7" stroke-width="0.6" opacity="0.18" stroke-linecap="butt"/>
-<text x="614" y="187" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" letter-spacing="0.6">TOTAL CONTRIBUTIONS</text>
-<text x="800" y="187" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="12.5" font-weight="600" text-anchor="end">297</text>
-<text x="614" y="211" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" letter-spacing="0.6">ACTIVE DAYS</text>
-<text x="800" y="211" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="12.5" font-weight="600" text-anchor="end">84</text>
-<text x="614" y="235" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" letter-spacing="0.6">LONGEST STREAK</text>
-<text x="800" y="235" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="12.5" font-weight="600" text-anchor="end">5</text>
+<text x="614" y="187" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" letter-spacing="0.6">ACTIVE DAYS</text>
+<text x="800" y="187" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="12.5" font-weight="600" text-anchor="end">84</text>
+<text x="614" y="211" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" letter-spacing="0.6">LONGEST STREAK</text>
+<text x="800" y="211" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="12.5" font-weight="600" text-anchor="end">5</text>
+<text x="614" y="235" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" letter-spacing="0.6">TRACKED WINDOW</text>
+<text x="800" y="235" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="12.5" font-weight="600" text-anchor="end">12 MONTHS</text>
 <circle cx="42" cy="109" r="2.4" fill="#7BD8C0"/>
 <text x="52" y="113" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11.5" font-weight="400" letter-spacing="0.5">PYTHON</text>
 <rect x="196" y="105.2" width="250" height="6" rx="3" fill="#A7B8B7" opacity="0.12"/>
@@ -59,5 +58,5 @@
 <text x="560" y="228" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11" font-weight="400" text-anchor="end">2</text>
 <line x1="40" y1="242" x2="800" y2="242" stroke="#A7B8B7" stroke-width="0.7" opacity="0.16" stroke-linecap="butt"/>
 <text x="40" y="260" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9" font-weight="400" letter-spacing="1.2">26 COMMITS / 4 REPOS / 77 TOUCHES</text>
-<text x="800" y="260" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9" font-weight="400" text-anchor="end" letter-spacing="1.2">LANG GITHUB API / CAL GITHUB GRAPHQL</text>
+<text x="800" y="260" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9" font-weight="400" text-anchor="end" letter-spacing="1.2">LANG LOCAL GIT / CAL PUBLIC CALENDAR</text>
 </svg>

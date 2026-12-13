@@ -32,11 +32,14 @@ Aspiring **Cloud & Platform Engineer** in Nepal. I build cloud platforms and the
   <img src="./assets/signal-dark.svg" width="840" alt="Recent language activity over the last 90 days, measured from files changed in public commits">
 </picture>
 
-<sub>Last 90 days &middot; file touches &mdash; <!-- pulse:languages -->Python 46 · Terraform 16 · Docker 5 · JavaScript 4 · HTML 2 · Shell 2 · +2 more<!-- /pulse:languages --></sub><br>
-<sub>Regenerated daily from public commit evidence &middot; not GitHub language statistics</sub>
+<sub>Last 90 days &middot; file touches &mdash; <!-- pulse:languages -->Python 46 · Terraform 16 · Docker 5 · JavaScript 4 · HTML 2 · Shell 2 · +2 more<!-- /pulse:languages --></sub>
 
 <p align="center">
-<sub><a href="https://aagamankc.com.np">aagamankc.com.np</a> &nbsp;&middot;&nbsp; <a href="mailto:kcaagaman4@gmail.com">kcaagaman4@gmail.com</a> &nbsp;&middot;&nbsp; <a href="https://github.com/Aagaman-kc">github.com/Aagaman-kc</a></sub>
+<a href="https://aagamankc.com.np" title="Website"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-site-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/link-site-light.svg"><img src="./assets/link-site-dark.svg" width="32" height="32" alt="Website"></picture></a>&nbsp;
+<a href="mailto:kcaagaman4@gmail.com" title="Email"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/link-email-light.svg"><img src="./assets/link-email-dark.svg" width="32" height="32" alt="Email"></picture></a>&nbsp;
+<a href="https://www.linkedin.com/in/aagaman-kc-placeholder" title="LinkedIn"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/link-linkedin-light.svg"><img src="./assets/link-linkedin-dark.svg" width="32" height="32" alt="LinkedIn"></picture></a>&nbsp;
+<a href="https://www.instagram.com/aagaman-kc-placeholder" title="Instagram"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-instagram-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/link-instagram-light.svg"><img src="./assets/link-instagram-dark.svg" width="32" height="32" alt="Instagram"></picture></a>&nbsp;
+<a href="https://github.com/Aagaman-kc" title="GitHub"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-github-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/link-github-light.svg"><img src="./assets/link-github-dark.svg" width="32" height="32" alt="GitHub"></picture></a>
 </p>
 
 </div>

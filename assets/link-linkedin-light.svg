@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" data-link="linkedin">
+<title>LinkedIn</title>
+<rect x="0.5" y="0.5" width="31" height="31" rx="10" fill="#F5F9F3"/>
+<rect x="0.5" y="0.5" width="31" height="31" rx="10" fill="none" stroke="#101B25" stroke-width="0.6" opacity="0.3"/>
+<circle cx="11.4" cy="10.9" r="1.35" fill="#8C58A2"/>
+<rect x="10.15" y="13.2" width="2.35" height="8.5" rx="1.1" fill="#8C58A2"/>
+<path d="M15.4 21.7v-8.5h2.2v1.2c.55-.85 1.55-1.45 2.9-1.45 2.15 0 3.35 1.4 3.35 3.9v4.85h-2.4v-4.5c0-1.25-.5-2.05-1.6-2.05-1.15 0-1.8.8-1.8 2.15v4.4z" stroke="#8C58A2" stroke-width="0" fill="#8C58A2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -165,6 +165,28 @@ STACK_LAYERS = (
 MONTHS = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN",
           "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
 
+LINK_ICONS = {
+    "site": ("Website", "mint"),
+    "email": ("Email", "amber"),
+    "linkedin": ("LinkedIn", "lav"),
+    "instagram": ("Instagram", "amber"),
+    "github": ("GitHub", "ink"),
+}
+
+GITHUB_MARK = (
+    "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385"
+    ".6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61"
+    "-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729"
+    ".084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305"
+    "3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93"
+    "0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322"
+    "3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405"
+    "2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23"
+    "1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0"
+    "1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592"
+    "24 12.297c0-6.627-5.373-12-12-12"
+)
+
 
 @dataclass
 class Activity:
@@ -981,6 +1003,58 @@ def render_hero(theme):
     return "\n".join(parts) + "\n"
 
 
+def render_link_icon(theme, key):
+    p = THEMES[theme]
+    label, accent_key = LINK_ICONS[key]
+    accent = p[accent_key]
+    parts = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" '
+        'viewBox="0 0 32 32" role="img" data-link="%s">' % key,
+        "<title>%s</title>" % esc(label),
+        rect_el(0.5, 0.5, 31, 31, p["panel"], rx=10),
+        rect_el(0.5, 0.5, 31, 31, "none", rx=10, stroke=p["line"],
+                stroke_width=0.6, opacity=0.3),
+    ]
+    if key == "site":
+        parts.extend([
+            circle_el(16, 16, 7.2, stroke=accent, width=1.5),
+            path_el("M8.8 16h14.4", accent, width=1.5),
+            path_el("M16 8.8c2.2 2.2 3.3 4.6 3.3 7.2S18.2 21 16 23.2"
+                    "c-2.2-2.2-3.3-4.6-3.3-7.2S13.8 11 16 8.8z", accent,
+                    width=1.3),
+        ])
+    elif key == "email":
+        parts.extend([
+            rect_el(8, 10.5, 16, 11.5, "none", rx=2, stroke=accent,
+                    stroke_width=1.5),
+            path_el("M8.6 12 16 17.3 23.4 12", accent, width=1.5),
+        ])
+    elif key == "linkedin":
+        parts.extend([
+            circle_el(11.4, 10.9, 1.35, fill=accent),
+            rect_el(10.15, 13.2, 2.35, 8.5, accent, rx=1.1),
+            path_el("M15.4 21.7v-8.5h2.2v1.2c.55-.85 1.55-1.45 2.9-1.45 "
+                    "2.15 0 3.35 1.4 3.35 3.9v4.85h-2.4v-4.5c0-1.25-.5-2.05"
+                    "-1.6-2.05-1.15 0-1.8.8-1.8 2.15v4.4z", accent, width=0,
+                    fill=accent),
+        ])
+    elif key == "instagram":
+        parts.extend([
+            rect_el(8.8, 8.8, 14.4, 14.4, "none", rx=4.2, stroke=accent,
+                    stroke_width=1.5),
+            circle_el(16, 16, 3.5, stroke=accent, width=1.5),
+            circle_el(21.3, 10.8, 1.05, fill=accent),
+        ])
+    elif key == "github":
+        parts.append(
+            '<g transform="translate(7 7) scale(0.75)">%s</g>'
+            % path_el(GITHUB_MARK, accent, width=0, fill=accent)
+        )
+    parts.append("</svg>")
+    return "\n".join(parts) + "\n"
+
+
 def render_signal(theme, activity, contributions):
     p = THEMES[theme]
     width = 840
@@ -995,11 +1069,9 @@ def render_signal(theme, activity, contributions):
     top = shown[0]["touches"] if shown else 0
     total = activity.touches()
     sync = date_stamp(datetime.now(timezone.utc))
-    current, streak_end = contributions.current_streak()
     contribution_total = contributions.total()
     active = contributions.active_days()
     longest = contributions.longest_streak()
-    streak_through = date_stamp(streak_end) if streak_end else "NO ACTIVE STREAK"
 
     if not activity.available:
         status = "NO SOURCE AVAILABLE"
@@ -1026,19 +1098,19 @@ def render_signal(theme, activity, contributions):
         '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="272" '
         'viewBox="0 0 840 272" role="img" aria-labelledby="signal-title signal-desc" '
         'data-source="%s" data-commits="%d" data-repos="%d" data-touches="%d" '
-        'data-partial="%s" data-streak="%d" data-contribution-total="%d" '
-        'data-active-days="%d" data-longest-streak="%d" data-streak-through="%s">'
+        'data-partial="%s" data-contribution-total="%d" '
+        'data-active-days="%d" data-longest-streak="%d">'
         % (esc(activity.source), activity.commits, activity.repos, total,
-           "true" if activity.partial else "false", current, contribution_total,
-           active, longest, streak_end.isoformat() if streak_end else "none"),
+           "true" if activity.partial else "false", contribution_total,
+           active, longest),
         "<title id=\"signal-title\">Recent language activity, last 90 days</title>",
         "<desc id=\"signal-desc\">A compact signal board measured from files "
         "changed in public repository commits over the last 90 days. %s. "
-        "Counts are file touches, not bytes or lines. Current streak %d days "
-        "through %s, %d total contributions, %d active days, longest streak %d. "
+        "Counts are file touches, not bytes or lines. %d total contributions "
+        "across %d active days, longest streak %d. "
         "Sources: %s and %s.</desc>"
-        % (esc(status), current, esc(streak_through), contribution_total, active,
-           longest, esc(activity.source), esc(contributions.source)),
+        % (esc(status), contribution_total, active, longest,
+           esc(activity.source), esc(contributions.source)),
         "<defs>",
         '<pattern id="signal-dots-%s" width="18" height="18" '
         'patternUnits="userSpaceOnUse">%s</pattern>'
@@ -1060,19 +1132,19 @@ def render_signal(theme, activity, contributions):
                 spacing=1.8),
         line_el(596, 76, 596, 238, p["line"], width=0.7, opacity=0.16),
         circle_el(604, 91, 2.4, fill=mint),
-        text_el(614, 96, "CURRENT STREAK", muted, size=8.8, spacing=1.4),
-        text_el(614, 138, str(current), ink, size=38, family=SANS, weight="700"),
-        text_el(790, 138, "DAYS", muted, size=10.0, anchor="end", spacing=1.0),
-        text_el(614, 156, "THROUGH " + streak_through, muted, size=8.0,
+        text_el(614, 96, "PUBLIC CALENDAR", muted, size=8.8, spacing=1.4),
+        text_el(614, 138, str(contribution_total), ink, size=38,
+                family=SANS, weight="700"),
+        text_el(790, 138, "CONTRIBUTIONS", muted, size=9.0, anchor="end",
                 spacing=0.8),
         line_el(614, 166, 800, 166, p["line"], width=0.6, opacity=0.18),
-        text_el(614, 187, "TOTAL CONTRIBUTIONS", muted, size=8.8, spacing=0.6),
-        text_el(800, 187, str(contribution_total), ink, size=12.5,
+        text_el(614, 187, "ACTIVE DAYS", muted, size=8.8, spacing=0.6),
+        text_el(800, 187, str(active), ink, size=12.5,
                 anchor="end", weight="600"),
-        text_el(614, 211, "ACTIVE DAYS", muted, size=8.8, spacing=0.6),
-        text_el(800, 211, str(active), ink, size=12.5, anchor="end", weight="600"),
-        text_el(614, 235, "LONGEST STREAK", muted, size=8.8, spacing=0.6),
-        text_el(800, 235, str(longest), ink, size=12.5, anchor="end", weight="600"),
+        text_el(614, 211, "LONGEST STREAK", muted, size=8.8, spacing=0.6),
+        text_el(800, 211, str(longest), ink, size=12.5, anchor="end", weight="600"),
+        text_el(614, 235, "TRACKED WINDOW", muted, size=8.8, spacing=0.6),
+        text_el(800, 235, "12 MONTHS", ink, size=12.5, anchor="end", weight="600"),
     ]
 
     if shown:
@@ -1478,6 +1550,8 @@ def main():
             renders["project-%s-%s.svg" % (project["key"], theme)] = (
                 render_project_card(theme, project)
             )
+        for link in LINK_ICONS:
+            renders["link-%s-%s.svg" % (link, theme)] = render_link_icon(theme, link)
         for name, content in renders.items():
             path = os.path.join(ASSET_DIR, name)
             if write_if_changed(path, content):

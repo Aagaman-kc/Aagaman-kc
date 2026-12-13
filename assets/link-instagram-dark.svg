@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" data-link="instagram">
+<title>Instagram</title>
+<rect x="0.5" y="0.5" width="31" height="31" rx="10" fill="#182832"/>
+<rect x="0.5" y="0.5" width="31" height="31" rx="10" fill="none" stroke="#A7B8B7" stroke-width="0.6" opacity="0.3"/>
+<rect x="8.8" y="8.8" width="14.4" height="14.4" rx="4.2" fill="none" stroke="#E8B66D" stroke-width="1.5"/>
+<circle cx="16" cy="16" r="3.5" stroke="#E8B66D" stroke-width="1.5"/>
+<circle cx="21.3" cy="10.8" r="1.05" fill="#E8B66D"/>
+</svg>

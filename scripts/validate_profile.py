@@ -20,9 +20,17 @@ REQUIRED_ASSETS = [
     "project-cloudforge-dark.svg", "project-cloudforge-light.svg",
     "project-taskflow-dark.svg", "project-taskflow-light.svg",
     "signal-dark.svg", "signal-light.svg",
+    "link-site-dark.svg", "link-site-light.svg",
+    "link-email-dark.svg", "link-email-light.svg",
+    "link-linkedin-dark.svg", "link-linkedin-light.svg",
+    "link-instagram-dark.svg", "link-instagram-light.svg",
+    "link-github-dark.svg", "link-github-light.svg",
 ]
 SVG_FAMILIES = ("hero", "stack", "signal", "heatmap",
-                "project-cloudforge", "project-taskflow")
+                "project-cloudforge", "project-taskflow",
+                "link-site", "link-email", "link-linkedin", "link-instagram",
+                "link-github")
+LINK_ICONS = ("site", "email", "linkedin", "instagram", "github")
 THEMES = ("dark", "light")
 CONTRIBUTION_SOURCES = ("github-graphql", "github-contributions-html", "unavailable")
 
@@ -265,24 +273,30 @@ def validate_assets():
             fail("signal-%s.svg has an invalid data-source" % theme)
         if signal.get("data-partial") not in ("true", "false"):
             fail("signal-%s.svg has an invalid data-partial" % theme)
-        for attr in ("data-commits", "data-repos", "data-touches", "data-streak",
+        for attr in ("data-commits", "data-repos", "data-touches",
                      "data-contribution-total", "data-active-days",
                      "data-longest-streak"):
             if not (signal.get(attr) or "").isdigit():
                 fail("signal-%s.svg has invalid %s" % (theme, attr))
+        signal_text = " ".join(signal.itertext())
+        if "CURRENT STREAK" in signal_text or "THROUGH " in signal_text:
+            fail("signal-%s.svg must not include current streak details" % theme)
 
         heatmap = parsed[os.path.join(ASSETS, "heatmap-%s.svg" % theme)]
         validate_heatmap(heatmap, raw_by_path[os.path.join(ASSETS, "heatmap-%s.svg" % theme)])
         expected = {
-            "data-streak": heatmap.get("data-current-streak"),
             "data-contribution-total": heatmap.get("data-total"),
             "data-active-days": heatmap.get("data-active-days"),
             "data-longest-streak": heatmap.get("data-longest-streak"),
-            "data-streak-through": heatmap.get("data-streak-through"),
         }
         for attr, value in expected.items():
             if signal.get(attr) != value:
                 fail("signal-%s.svg %s disagrees with the heatmap" % (theme, attr))
+
+        for link in LINK_ICONS:
+            icon = parsed[os.path.join(ASSETS, "link-%s-%s.svg" % (link, theme))]
+            if icon.get("data-link") != link:
+                fail("link-%s-%s.svg has the wrong data-link" % (link, theme))
 
         for project in ("cloudforge", "taskflow"):
             card = parsed[os.path.join(ASSETS, "project-%s-%s.svg" % (project, theme))]
@@ -300,11 +314,14 @@ def validate_assets():
         light_text = " ".join(" ".join(light.itertext()).split())
         if dark_text != light_text:
             fail("%s dark and light variants contain different text" % family)
+        if read(os.path.join(ASSETS, "%s-dark.svg" % family)) == read(
+                os.path.join(ASSETS, "%s-light.svg" % family)):
+            fail("%s dark and light variants are identical" % family)
         if family == "signal":
             for attr in ("data-source", "data-commits", "data-repos",
-                         "data-touches", "data-partial", "data-streak",
+                         "data-touches", "data-partial",
                          "data-contribution-total", "data-active-days",
-                         "data-longest-streak", "data-streak-through"):
+                         "data-longest-streak"):
                 if dark.get(attr) != light.get(attr):
                     fail("signal variants disagree on " + attr)
         if family == "heatmap":
@@ -376,7 +393,8 @@ def validate_readme():
         "AWS", "Azure", "Terraform", "Kubernetes", "k3s", "Helm", "Argo CD",
         "Python", "FastAPI", "Django", "Django REST Framework", "PostgreSQL",
         "GitHub Actions", "Prometheus", "Grafana", "aagamankc.com.np",
-        "kcaagaman4@gmail.com", "https://github.com/Aagaman-kc",
+        "kcaagaman4@gmail.com", "linkedin.com/in/", "instagram.com/",
+        "https://github.com/Aagaman-kc",
         "CloudForge-Self-Service-Cloud-Deployment-Reliability-Platform",
         "TaskFlow-FullStack-DevOps-on-AWS",
     ]
@@ -418,6 +436,7 @@ def validate_readme():
         "contrib.rocks", "profile-summary-for-github", "snake", "gh-pages",
         "generated-assets", "contributions graph",
         "how the recent-language signal is measured", "every run reads commits",
+        "Regenerated daily from public commit evidence",
     ]
     lowered = markdown.lower()
     for token in forbidden:
