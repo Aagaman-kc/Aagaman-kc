@@ -27,7 +27,7 @@ Aspiring **Cloud & Platform Engineer** in Nepal. I build cloud platforms and the
   <img src="./assets/signal-dark.svg" width="840" alt="Recent language activity over the last 90 days, measured from files changed in public commits">
 </picture>
 
-<sub>Last 90 days · file touches — <!-- pulse:languages -->Python 42 · Terraform 16 · Docker 5 · JavaScript 4 · HTML 2 · Shell 2 · +2 more<!-- /pulse:languages --></sub><br>
+<sub>Last 90 days · file touches — <!-- pulse:languages -->Python 44 · Terraform 16 · Docker 5 · JavaScript 4 · HTML 2 · Shell 2 · +2 more<!-- /pulse:languages --></sub><br>
 <sub>Regenerated daily from public commit evidence · not GitHub language statistics</sub>
 
 <p align="center">
