@@ -1,4 +1,4 @@
-name: Profile Update
+name: Infrastructure Pulse
 
 on:
   push:
@@ -6,53 +6,57 @@ on:
       - main
     paths-ignore:
       - "assets/**"
-      - "README.md"
-      - ".github/workflows/profile-update.yml"
   schedule:
-    - cron: "0 3 * * *"
+    - cron: "43 2 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: profile-update
+  group: infrastructure-pulse
   cancel-in-progress: false
 
 jobs:
-  update-profile:
+  refresh-profile:
     runs-on: ubuntu-latest
     steps:
       - name: Check out main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: main
+          persist-credentials: true
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
 
       - name: Install dependencies
-        run: python -m pip install --upgrade pip && python -m pip install pyyaml
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
 
-      - name: Generate profile assets
+      - name: Generate identity and activity assets
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           GITHUB_LOGIN: ${{ github.repository_owner }}
         run: python scripts/build_profile.py
 
-      - name: Validate
+      - name: Validate generated profile
+        env:
+          CHECK_REMOTE_BRANCHES: "1"
         run: python scripts/validate_profile.py
 
-      - name: Commit updated files
+      - name: Commit generated files to main
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --staged --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "chore: refresh INFRASTRUCTURE PULSE assets [skip ci]"
-            git push
+          git add README.md assets/hero-dark.svg assets/hero-light.svg assets/signal-dark.svg assets/signal-light.svg
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+            exit 0
           fi
+          git commit -m "chore(pulse): refresh generated profile [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
