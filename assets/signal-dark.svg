@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="272" viewBox="0 0 840 272" role="img" aria-labelledby="signal-title signal-desc" data-source="local-git" data-commits="27" data-repos="4" data-touches="79" data-partial="false" data-contribution-total="307" data-active-days="85" data-longest-streak="5">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="272" viewBox="0 0 840 272" role="img" aria-labelledby="signal-title signal-desc" data-source="github-api" data-commits="29" data-repos="5" data-touches="84" data-partial="false" data-contribution-total="308" data-active-days="85" data-longest-streak="5">
 <title id="signal-title">Recent language activity, last 90 days</title>
-<desc id="signal-desc">A compact signal board measured from files changed in public repository commits over the last 90 days. Python: 48 file touches, Terraform: 16 file touches, Docker: 5 file touches, JavaScript: 4 file touches, HTML: 2 file touches, Shell: 2 file touches, CSS: 1 file touches, PowerShell: 1 file touches. Counts are file touches, not bytes or lines. 307 total contributions across 85 active days, longest streak 5. Sources: local-git and github-contributions-html.</desc>
+<desc id="signal-desc">A compact signal board measured from files changed in public repository commits over the last 90 days. Python: 51 file touches, Terraform: 16 file touches, Docker: 6 file touches, JavaScript: 4 file touches, HTML: 2 file touches, Shell: 2 file touches, CSS: 1 file touches, Make: 1 file touches, PowerShell: 1 file touches. Counts are file touches, not bytes or lines. 308 total contributions across 85 active days, longest streak 5. Sources: github-api and github-graphql.</desc>
 <defs>
 <pattern id="signal-dots-dark" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="0.9" fill="#A7B8B7" opacity="0.09"/></pattern>
 </defs>
@@ -17,7 +17,7 @@
 <line x1="596" y1="76" x2="596" y2="238" stroke="#A7B8B7" stroke-width="0.7" opacity="0.16" stroke-linecap="butt"/>
 <circle cx="604" cy="91" r="2.4" fill="#7BD8C0"/>
 <text x="614" y="96" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" letter-spacing="1.4">PUBLIC CALENDAR</text>
-<text x="614" y="138" fill="#E9F0E9" font-family="&apos;Avenir Next&apos;, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="38" font-weight="700">307</text>
+<text x="614" y="138" fill="#E9F0E9" font-family="&apos;Avenir Next&apos;, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="38" font-weight="700">308</text>
 <text x="790" y="138" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9" font-weight="400" text-anchor="end" letter-spacing="0.8">CONTRIBUTIONS</text>
 <line x1="614" y1="166" x2="800" y2="166" stroke="#A7B8B7" stroke-width="0.6" opacity="0.18" stroke-linecap="butt"/>
 <text x="614" y="187" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" letter-spacing="0.6">ACTIVE DAYS</text>
@@ -30,33 +30,33 @@
 <text x="52" y="113" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11.5" font-weight="400" letter-spacing="0.5">PYTHON</text>
 <rect x="196" y="105.2" width="250" height="6" rx="3" fill="#A7B8B7" opacity="0.12"/>
 <rect x="196" y="105.2" width="250" height="6" rx="3" fill="#7BD8C0"/>
-<text x="560" y="113" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11" font-weight="400" text-anchor="end">48</text>
+<text x="560" y="113" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11" font-weight="400" text-anchor="end">51</text>
 <circle cx="42" cy="132" r="2.4" fill="#E8B66D"/>
 <text x="52" y="136" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11.5" font-weight="400" letter-spacing="0.5">TERRAFORM</text>
 <rect x="196" y="128.2" width="250" height="6" rx="3" fill="#A7B8B7" opacity="0.12"/>
-<rect x="196" y="128.2" width="83.33" height="6" rx="3" fill="#E8B66D"/>
+<rect x="196" y="128.2" width="78.43" height="6" rx="3" fill="#E8B66D"/>
 <text x="560" y="136" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11" font-weight="400" text-anchor="end">16</text>
 <circle cx="42" cy="155" r="2.4" fill="#7BD8C0"/>
 <text x="52" y="159" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11.5" font-weight="400" letter-spacing="0.5">DOCKER</text>
 <rect x="196" y="151.2" width="250" height="6" rx="3" fill="#A7B8B7" opacity="0.12"/>
-<rect x="196" y="151.2" width="26.04" height="6" rx="3" fill="#7BD8C0"/>
-<text x="560" y="159" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11" font-weight="400" text-anchor="end">5</text>
+<rect x="196" y="151.2" width="29.41" height="6" rx="3" fill="#7BD8C0"/>
+<text x="560" y="159" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11" font-weight="400" text-anchor="end">6</text>
 <circle cx="42" cy="178" r="2.4" fill="#E8B66D"/>
 <text x="52" y="182" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11.5" font-weight="400" letter-spacing="0.5">JAVASCRIPT</text>
 <rect x="196" y="174.2" width="250" height="6" rx="3" fill="#A7B8B7" opacity="0.12"/>
-<rect x="196" y="174.2" width="20.83" height="6" rx="3" fill="#E8B66D"/>
+<rect x="196" y="174.2" width="19.61" height="6" rx="3" fill="#E8B66D"/>
 <text x="560" y="182" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11" font-weight="400" text-anchor="end">4</text>
 <circle cx="42" cy="201" r="2.4" fill="#A7B8B7"/>
 <text x="52" y="205" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11.5" font-weight="400" letter-spacing="0.5">HTML</text>
 <rect x="196" y="197.2" width="250" height="6" rx="3" fill="#A7B8B7" opacity="0.12"/>
-<rect x="196" y="197.2" width="10.42" height="6" rx="3" fill="#A7B8B7"/>
+<rect x="196" y="197.2" width="9.8" height="6" rx="3" fill="#A7B8B7"/>
 <text x="560" y="205" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11" font-weight="400" text-anchor="end">2</text>
 <circle cx="42" cy="224" r="2.4" fill="#A7B8B7"/>
 <text x="52" y="228" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11.5" font-weight="400" letter-spacing="0.5">SHELL</text>
 <rect x="196" y="220.2" width="250" height="6" rx="3" fill="#A7B8B7" opacity="0.12"/>
-<rect x="196" y="220.2" width="10.42" height="6" rx="3" fill="#A7B8B7"/>
+<rect x="196" y="220.2" width="9.8" height="6" rx="3" fill="#A7B8B7"/>
 <text x="560" y="228" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11" font-weight="400" text-anchor="end">2</text>
 <line x1="40" y1="242" x2="800" y2="242" stroke="#A7B8B7" stroke-width="0.7" opacity="0.16" stroke-linecap="butt"/>
-<text x="40" y="260" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9" font-weight="400" letter-spacing="1.2">27 COMMITS / 4 REPOS / 79 TOUCHES</text>
-<text x="800" y="260" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9" font-weight="400" text-anchor="end" letter-spacing="1.2">LANG LOCAL GIT / CAL PUBLIC CALENDAR</text>
+<text x="40" y="260" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9" font-weight="400" letter-spacing="1.2">29 COMMITS / 5 REPOS / 84 TOUCHES</text>
+<text x="800" y="260" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9" font-weight="400" text-anchor="end" letter-spacing="1.2">LANG GITHUB API / CAL GITHUB GRAPHQL</text>
 </svg>
