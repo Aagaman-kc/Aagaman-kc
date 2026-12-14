@@ -19,6 +19,8 @@ REQUIRED_ASSETS = [
     "heatmap-dark.svg", "heatmap-light.svg",
     "project-cloudforge-dark.svg", "project-cloudforge-light.svg",
     "project-taskflow-dark.svg", "project-taskflow-light.svg",
+    "project-kubesage-dark.svg", "project-kubesage-light.svg",
+    "project-azuremlops-dark.svg", "project-azuremlops-light.svg",
     "signal-dark.svg", "signal-light.svg",
     "link-site-dark.svg", "link-site-light.svg",
     "link-email-dark.svg", "link-email-light.svg",
@@ -28,9 +30,17 @@ REQUIRED_ASSETS = [
 ]
 SVG_FAMILIES = ("hero", "stack", "signal", "heatmap",
                 "project-cloudforge", "project-taskflow",
+                "project-kubesage", "project-azuremlops",
                 "link-site", "link-email", "link-linkedin", "link-instagram",
                 "link-github")
 LINK_ICONS = ("site", "email", "linkedin", "instagram", "github")
+PROJECT_KEYS = ("cloudforge", "taskflow", "kubesage", "azuremlops")
+PROJECT_NAMES = {
+    "cloudforge": "CLOUDFORGE",
+    "taskflow": "TASKFLOW",
+    "kubesage": "KUBESAGE",
+    "azuremlops": "AZURE MLOPS",
+}
 THEMES = ("dark", "light")
 CONTRIBUTION_SOURCES = ("github-graphql", "github-contributions-html", "unavailable")
 
@@ -298,12 +308,12 @@ def validate_assets():
             if icon.get("data-link") != link:
                 fail("link-%s-%s.svg has the wrong data-link" % (link, theme))
 
-        for project in ("cloudforge", "taskflow"):
+        for project in PROJECT_KEYS:
             card = parsed[os.path.join(ASSETS, "project-%s-%s.svg" % (project, theme))]
             if card.get("data-project") != project:
                 fail("project-%s-%s.svg has the wrong data-project" % (project, theme))
             card_text = " ".join(card.itertext())
-            if project.upper() not in card_text or "VIEW REPOSITORY" not in card_text:
+            if PROJECT_NAMES[project] not in card_text or "VIEW REPOSITORY" not in card_text:
                 fail("project-%s-%s.svg lacks its project identity" % (project, theme))
     ok("SVG identity, stack, project, and contribution metadata")
 
@@ -395,12 +405,16 @@ def validate_readme():
         "GitHub Actions", "Prometheus", "Grafana", "aagamankc.com.np",
         "kcaagaman4@gmail.com", "linkedin.com/in/", "instagram.com/",
         "https://github.com/Aagaman-kc",
+        "KubeSage", "azure-mlops-pipeline",
         "CloudForge-Self-Service-Cloud-Deployment-Reliability-Platform",
         "TaskFlow-FullStack-DevOps-on-AWS",
     ]
     for token in required_text:
         if token not in markdown:
             fail("README missing required content: " + token)
+
+    if "<td nowrap" not in markdown:
+        fail("README project rail must use a nowrap table row for horizontal scroll")
 
     for name in REQUIRED_ASSETS:
         if name not in markdown:
@@ -424,7 +438,7 @@ def validate_readme():
         fail("README should reference all generated assets")
     ok("README content, marker, and local asset references")
 
-    for tag_name in ("a", "picture", "div", "p", "sub"):
+    for tag_name in ("a", "picture", "div", "p", "sub", "table", "tr", "td"):
         open_count = len(re.findall(r"<%s(?=[\s>])" % re.escape(tag_name), markdown))
         close_count = markdown.count("</%s>" % tag_name)
         if open_count != close_count:

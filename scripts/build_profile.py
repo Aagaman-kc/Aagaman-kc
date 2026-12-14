@@ -130,6 +130,7 @@ PROJECTS = (
         "name": "CLOUDFORGE",
         "lines": ("SELF-SERVICE CLOUD DEPLOYMENT", "& RELIABILITY PLATFORM"),
         "accent": "mint",
+        "glyph": ((324, 82), (354, 69), (378, 88), (344, 102)),
     },
     {
         "key": "taskflow",
@@ -137,6 +138,23 @@ PROJECTS = (
         "name": "TASKFLOW",
         "lines": ("FULL-STACK DEVOPS", "ON AWS"),
         "accent": "amber",
+        "glyph": ((326, 74), (356, 86), (380, 74), (350, 102)),
+    },
+    {
+        "key": "kubesage",
+        "index": "03",
+        "name": "KUBESAGE",
+        "lines": ("AI-POWERED SRE AGENT", "KUBERNETES INCIDENT RESPONSE"),
+        "accent": "lav",
+        "glyph": ((322, 86), (350, 70), (380, 84), (350, 104)),
+    },
+    {
+        "key": "azuremlops",
+        "index": "04",
+        "name": "AZURE MLOPS",
+        "lines": ("END-TO-END MLOPS ON AZURE", "TERRAFORM + MLFLOW + AKS"),
+        "accent": "mint",
+        "glyph": ((320, 74), (354, 78), (380, 92), (340, 104)),
     },
 )
 
@@ -799,6 +817,17 @@ def accent_color(theme, language):
     return palette[ACCENTS.get(language, "mint")]
 
 
+def mix_hex(base, accent, ratio):
+    base = base.lstrip("#")
+    accent = accent.lstrip("#")
+    channels = []
+    for index in (0, 2, 4):
+        start = int(base[index:index + 2], 16)
+        end = int(accent[index:index + 2], 16)
+        channels.append("%02X" % round(start + (end - start) * ratio))
+    return "#" + "".join(channels)
+
+
 def render_hero(theme):
     p = THEMES[theme]
     width = 840
@@ -1278,6 +1307,8 @@ def render_project_card(theme, project):
     ink = p["ink"]
     muted = p["muted"]
     accent = p[project["accent"]]
+    card_bg = mix_hex(p["panel"], accent, 0.13 if theme == "dark" else 0.10)
+    card_edge = mix_hex(p["line"], accent, 0.34)
     name = project["name"]
     lines = project["lines"]
     sync = date_stamp(datetime.now(timezone.utc))
@@ -1296,13 +1327,16 @@ def render_project_card(theme, project):
         % (theme, project["key"], circle_el(1.2, 1.2, 0.9, fill=p["grid"],
                                              opacity=0.08 if theme == "dark" else 0.06)),
         "</defs>",
-        rect_el(0, 0, width, height, p["bg"], rx=16),
+        rect_el(0, 0, width, height, card_bg, rx=16),
         rect_el(1, 1, width - 2, height - 2,
                 "url(#project-dots-%s-%s)" % (theme, project["key"]), rx=15),
         rect_el(0.5, 0.5, width - 1, height - 1, "none", rx=16,
-                stroke=p["line"], stroke_width=1.0, opacity=0.26),
-        text_el(384, 157, project["index"], p["line"], size=68,
-                anchor="end", family=SANS, weight="700", opacity=0.05),
+                stroke=card_edge, stroke_width=1.0,
+                opacity=0.55 if theme == "dark" else 0.45),
+        line_el(22, 1.7, width - 22, 1.7, accent, width=1.2,
+                opacity=0.55 if theme == "dark" else 0.45),
+        text_el(384, 157, project["index"], accent, size=68,
+                anchor="end", family=SANS, weight="700", opacity=0.07),
         circle_el(28, 27, 2.8, fill=accent),
         text_el(39, 30, "SELECTED SYSTEM / " + project["index"], muted, size=8.8,
                 spacing=1.2),
@@ -1320,10 +1354,7 @@ def render_project_card(theme, project):
     parts.append(text_el(384, 154, "SYNC " + sync, muted, size=7.8,
                          anchor="end", spacing=0.8, opacity=0.72))
 
-    if project["key"] == "cloudforge":
-        glyph = [(324, 82), (354, 69), (378, 88), (344, 102)]
-    else:
-        glyph = [(326, 74), (356, 86), (380, 74), (350, 102)]
+    glyph = project["glyph"]
     for index in range(len(glyph)):
         x1, y1 = glyph[index]
         x2, y2 = glyph[(index + 1) % len(glyph)]

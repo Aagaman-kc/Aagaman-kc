@@ -15,10 +15,17 @@ Aspiring **Cloud & Platform Engineer** in Nepal. I build cloud platforms and the
   <img src="./assets/stack-dark.svg" width="840" alt="Cloud and delivery: AWS, Azure, Terraform, Argo CD, GitHub Actions. Runtime: Kubernetes, k3s, Docker, Helm. Build and observe: Python, FastAPI, Django, Django REST Framework, PostgreSQL, Prometheus, Grafana.">
 </picture>
 
-<p align="center">
-  <a href="https://github.com/Aagaman-kc/CloudForge-Self-Service-Cloud-Deployment-Reliability-Platform"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-cloudforge-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-cloudforge-light.svg"><img src="./assets/project-cloudforge-dark.svg" width="49%" alt="CloudForge - self-service cloud deployment and reliability platform"></picture></a>&nbsp;
-  <a href="https://github.com/Aagaman-kc/TaskFlow-FullStack-DevOps-on-AWS"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-taskflow-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-taskflow-light.svg"><img src="./assets/project-taskflow-dark.svg" width="49%" alt="TaskFlow - full-stack DevOps on AWS"></picture></a>
-</p>
+<table align="center">
+<tr>
+<td nowrap align="center">
+<a href="https://github.com/Aagaman-kc/CloudForge-Self-Service-Cloud-Deployment-Reliability-Platform"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-cloudforge-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-cloudforge-light.svg"><img src="./assets/project-cloudforge-dark.svg" width="408" alt="CloudForge - self-service cloud deployment and reliability platform"></picture></a>&nbsp;
+<a href="https://github.com/Aagaman-kc/TaskFlow-FullStack-DevOps-on-AWS"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-taskflow-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-taskflow-light.svg"><img src="./assets/project-taskflow-dark.svg" width="408" alt="TaskFlow - full-stack DevOps on AWS"></picture></a>&nbsp;
+<a href="https://github.com/Aagaman-kc/KubeSage-AI-powered-SRE-Agent"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-kubesage-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-kubesage-light.svg"><img src="./assets/project-kubesage-dark.svg" width="408" alt="KubeSage - AI-powered SRE agent for Kubernetes incident response"></picture></a>&nbsp;
+<a href="https://github.com/Aagaman-kc/azure-mlops-pipeline"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-azuremlops-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-azuremlops-light.svg"><img src="./assets/project-azuremlops-dark.svg" width="408" alt="Azure MLOps - end-to-end MLOps platform with Terraform, MLflow, and AKS"></picture></a>
+</td>
+</tr>
+</table>
+<sub>Selected systems &middot; scroll horizontally &rarr;</sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/heatmap-dark.svg">
@@ -32,7 +39,7 @@ Aspiring **Cloud & Platform Engineer** in Nepal. I build cloud platforms and the
   <img src="./assets/signal-dark.svg" width="840" alt="Recent language activity over the last 90 days, measured from files changed in public commits">
 </picture>
 
-<sub>Last 90 days &middot; file touches &mdash; <!-- pulse:languages -->Python 49 · Terraform 16 · Docker 6 · JavaScript 4 · HTML 2 · Shell 2 · +3 more<!-- /pulse:languages --></sub>
+<sub>Last 90 days &middot; file touches &mdash; <!-- pulse:languages -->Python 48 · Terraform 16 · Docker 5 · JavaScript 4 · HTML 2 · Shell 2 · +2 more<!-- /pulse:languages --></sub>
 
 <p align="center">
 <a href="https://aagamankc.com.np" title="Website"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-site-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/link-site-light.svg"><img src="./assets/link-site-dark.svg" width="32" height="32" alt="Website"></picture></a>&nbsp;
