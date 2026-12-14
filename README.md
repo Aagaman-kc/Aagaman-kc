@@ -32,7 +32,7 @@ Aspiring **Cloud & Platform Engineer** in Nepal. I build cloud platforms and the
   <img src="./assets/signal-dark.svg" width="840" alt="Recent language activity over the last 90 days, measured from files changed in public commits">
 </picture>
 
-<sub>Last 90 days &middot; file touches &mdash; <!-- pulse:languages -->Python 48 · Terraform 16 · Docker 5 · JavaScript 4 · HTML 2 · Shell 2 · +2 more<!-- /pulse:languages --></sub>
+<sub>Last 90 days &middot; file touches &mdash; <!-- pulse:languages -->Python 49 · Terraform 16 · Docker 6 · JavaScript 4 · HTML 2 · Shell 2 · +3 more<!-- /pulse:languages --></sub>
 
 <p align="center">
 <a href="https://aagamankc.com.np" title="Website"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-site-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/link-site-light.svg"><img src="./assets/link-site-dark.svg" width="32" height="32" alt="Website"></picture></a>&nbsp;
