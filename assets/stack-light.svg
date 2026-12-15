@@ -75,5 +75,5 @@
 <text x="746" y="184" fill="#101B25" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.8" font-weight="400" letter-spacing="0.2">Grafana</text>
 <line x1="40" y1="198" x2="800" y2="198" stroke="#101B25" stroke-width="0.7" opacity="0.16" stroke-linecap="butt"/>
 <text x="40" y="216" fill="#5E716F" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.5" font-weight="400" letter-spacing="1.2">SELECTED TOOLING / PROFILE CONTEXT</text>
-<text x="800" y="216" fill="#5E716F" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.5" font-weight="400" text-anchor="end" letter-spacing="1.2">SYNC 14 DEC 2026 / AUTO DAILY</text>
+<text x="800" y="216" fill="#5E716F" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.5" font-weight="400" text-anchor="end" letter-spacing="1.2">SYNC 15 DEC 2026 / AUTO DAILY</text>
 </svg>
