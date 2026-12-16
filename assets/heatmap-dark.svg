@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="286" viewBox="0 0 840 286" role="img" aria-labelledby="heatmap-title heatmap-desc" data-source="github-graphql" data-total="315" data-current-streak="6" data-longest-streak="6" data-active-days="86" data-days="365" data-through="2026-12-15" data-streak-through="2026-12-15" data-partial="false">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="286" viewBox="0 0 840 286" role="img" aria-labelledby="heatmap-title heatmap-desc" data-source="github-graphql" data-total="315" data-current-streak="6" data-longest-streak="6" data-active-days="86" data-days="365" data-through="2026-12-16" data-streak-through="2026-12-15" data-partial="false">
 <title id="heatmap-title">Contribution pulse and streak, last 12 months</title>
 <desc id="heatmap-desc">315 contributions across 86 active days in the displayed calendar. Current streak 6 days through 15 DEC 2026. Longest streak 6 days. Current streak counts consecutive active days ending on the latest calendar day, or the day before when the latest day has no activity. Source: github-graphql.</desc>
 <defs>
@@ -10,7 +10,7 @@
 <rect x="0.5" y="0.5" width="839" height="285" rx="18" fill="none" stroke="#A7B8B7" stroke-width="1" opacity="0.26"/>
 <circle cx="41" cy="38" r="3.4" fill="#7BD8C0"/>
 <text x="54" y="42" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="14.5" font-weight="700" letter-spacing="2">CONTRIBUTION PULSE</text>
-<text x="800" y="42" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.5" font-weight="400" text-anchor="end" letter-spacing="1.2">PUBLIC CALENDAR / SYNC 15 DEC 2026</text>
+<text x="800" y="42" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.5" font-weight="400" text-anchor="end" letter-spacing="1.2">PUBLIC CALENDAR / SYNC 16 DEC 2026</text>
 <line x1="40" y1="60" x2="800" y2="60" stroke="#A7B8B7" stroke-width="1" opacity="0.26" stroke-linecap="butt"/>
 <line x1="676" y1="76" x2="676" y2="246" stroke="#A7B8B7" stroke-width="0.7" opacity="0.16" stroke-linecap="butt"/>
 <text x="696" y="92" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.5" font-weight="400" letter-spacing="1.6">CURRENT STREAK</text>
@@ -24,7 +24,6 @@
 <text x="800" y="212" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="13" font-weight="600" text-anchor="end">86</text>
 <text x="696" y="236" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.9" font-weight="400" letter-spacing="0.8">CALENDAR TOTAL</text>
 <text x="800" y="236" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="13" font-weight="600" text-anchor="end">315</text>
-<rect x="48" y="110.8" width="9" height="9" rx="2" fill="#182832" data-date="2025-12-16" data-count="0" data-level="0"/>
 <rect x="48" y="122.2" width="9" height="9" rx="2" fill="#182832" data-date="2025-12-17" data-count="0" data-level="0"/>
 <rect x="48" y="133.6" width="9" height="9" rx="2" fill="#182832" data-date="2025-12-18" data-count="0" data-level="0"/>
 <rect x="48" y="145" width="9" height="9" rx="2" fill="#182832" data-date="2025-12-19" data-count="0" data-level="0"/>
@@ -389,6 +388,7 @@
 <rect x="640.8" y="88" width="9" height="9" rx="2" fill="#55B69F" data-date="2026-12-13" data-count="6" data-level="3"/>
 <rect x="640.8" y="99.4" width="9" height="9" rx="2" fill="#55B69F" data-date="2026-12-14" data-count="7" data-level="3"/>
 <rect x="640.8" y="110.8" width="9" height="9" rx="2" fill="#55B69F" data-date="2026-12-15" data-count="7" data-level="3"/>
+<rect x="640.8" y="122.2" width="9" height="9" rx="2" fill="#182832" data-date="2026-12-16" data-count="0" data-level="0"/>
 <text x="52.5" y="80" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.2" font-weight="400" text-anchor="middle" letter-spacing="0.6">DEC</text>
 <text x="86.7" y="80" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.2" font-weight="400" text-anchor="middle" letter-spacing="0.6">JAN</text>
 <text x="132.3" y="80" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.2" font-weight="400" text-anchor="middle" letter-spacing="0.6">FEB</text>
@@ -405,7 +405,7 @@
 <text x="40" y="106.9" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="7.8" font-weight="400" text-anchor="end" letter-spacing="0.4">MON</text>
 <text x="40" y="129.7" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="7.8" font-weight="400" text-anchor="end" letter-spacing="0.4">WED</text>
 <text x="40" y="152.5" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="7.8" font-weight="400" text-anchor="end" letter-spacing="0.4">FRI</text>
-<rect x="639.6" y="109.6" width="11.4" height="11.4" rx="2" fill="none" stroke="#E8B66D" stroke-width="0.9" opacity="0.75"><animate attributeName="opacity" values="0.30;0.95;0.30" dur="3.6s" repeatCount="indefinite"/></rect>
+<rect x="639.6" y="121" width="11.4" height="11.4" rx="2" fill="none" stroke="#E8B66D" stroke-width="0.9" opacity="0.75"><animate attributeName="opacity" values="0.30;0.95;0.30" dur="3.6s" repeatCount="indefinite"/></rect>
 <text x="40" y="192" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.4" font-weight="400" letter-spacing="1.2">LESS</text>
 <rect x="76" y="183" width="9" height="9" rx="2" fill="#182832"/>
 <rect x="89" y="183" width="9" height="9" rx="2" fill="#254B47"/>
@@ -415,5 +415,5 @@
 <text x="145" y="192" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.4" font-weight="400" letter-spacing="1.2">MORE</text>
 <line x1="40" y1="252" x2="800" y2="252" stroke="#A7B8B7" stroke-width="0.7" opacity="0.16" stroke-linecap="butt"/>
 <text x="40" y="270" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.6" font-weight="400" letter-spacing="1">LAST 12 MONTHS / PUBLIC CONTRIBUTION CALENDAR</text>
-<text x="800" y="270" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.6" font-weight="400" text-anchor="end" letter-spacing="1">THROUGH 15 DEC 2026 / SOURCE GITHUB GRAPHQL</text>
+<text x="800" y="270" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.6" font-weight="400" text-anchor="end" letter-spacing="1">THROUGH 16 DEC 2026 / SOURCE GITHUB GRAPHQL</text>
 </svg>
