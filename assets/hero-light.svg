@@ -13,8 +13,8 @@
 <circle cx="41" cy="38" r="7" fill="#2F907A" opacity="0.18"><animate attributeName="opacity" values="0.08;0.34;0.08" dur="5s" repeatCount="indefinite"/></circle>
 <circle cx="41" cy="38" r="3.4" fill="#2F907A"/>
 <text x="54" y="42" fill="#2F907A" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="15.5" font-weight="700" letter-spacing="2.2">INFRASTRUCTURE PULSE</text>
-<text x="800" y="34" fill="#5E716F" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="10" font-weight="400" text-anchor="end" letter-spacing="1.3">NEPAL / 21 DEC 2026</text>
-<text x="800" y="47" fill="#5E716F" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" text-anchor="end" letter-spacing="1.1" opacity="0.78">SYNCED 21 DEC 2026 / AUTO DAILY</text>
+<text x="800" y="34" fill="#5E716F" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="10" font-weight="400" text-anchor="end" letter-spacing="1.3">NEPAL / 22 DEC 2026</text>
+<text x="800" y="47" fill="#5E716F" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" text-anchor="end" letter-spacing="1.1" opacity="0.78">SYNCED 22 DEC 2026 / AUTO DAILY</text>
 <line x1="40" y1="60" x2="800" y2="60" stroke="#101B25" stroke-width="1" opacity="0.28" stroke-linecap="butt"/>
 <text x="40" y="126" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="54" font-weight="700" letter-spacing="1.2" fill="#101B25">AAGAMAN<tspan fill="#2F907A"> K.C.</tspan></text>
 <text x="40" y="154" fill="#5E716F" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="11" font-weight="500" letter-spacing="2.3">ASPIRING CLOUD &amp; PLATFORM ENGINEER</text>
