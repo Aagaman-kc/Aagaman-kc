@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="272" viewBox="0 0 840 272" role="img" aria-labelledby="signal-title signal-desc" data-source="github-api" data-commits="34" data-repos="5" data-touches="113" data-partial="false" data-contribution-total="325" data-active-days="89" data-longest-streak="8">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="272" viewBox="0 0 840 272" role="img" aria-labelledby="signal-title signal-desc" data-source="github-api" data-commits="34" data-repos="5" data-touches="113" data-partial="false" data-contribution-total="326" data-active-days="89" data-longest-streak="8">
 <title id="signal-title">Recent language activity, last 90 days</title>
-<desc id="signal-desc">A compact signal board measured from files changed in public repository commits over the last 90 days. Python: 65 file touches, Terraform: 30 file touches, Docker: 7 file touches, JavaScript: 4 file touches, HTML: 2 file touches, Shell: 2 file touches, CSS: 1 file touches, Make: 1 file touches, PowerShell: 1 file touches. Counts are file touches, not bytes or lines. 325 total contributions across 89 active days, longest streak 8. Sources: github-api and github-graphql.</desc>
+<desc id="signal-desc">A compact signal board measured from files changed in public repository commits over the last 90 days. Python: 65 file touches, Terraform: 30 file touches, Docker: 7 file touches, JavaScript: 4 file touches, HTML: 2 file touches, Shell: 2 file touches, CSS: 1 file touches, Make: 1 file touches, PowerShell: 1 file touches. Counts are file touches, not bytes or lines. 326 total contributions across 89 active days, longest streak 8. Sources: github-api and github-graphql.</desc>
 <defs>
 <pattern id="signal-dots-dark" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="0.9" fill="#A7B8B7" opacity="0.09"/></pattern>
 </defs>
@@ -10,14 +10,14 @@
 <rect x="0.5" y="0.5" width="839" height="271" rx="18" fill="none" stroke="#A7B8B7" stroke-width="1" opacity="0.26"/>
 <circle cx="41" cy="38" r="3.4" fill="#7BD8C0"/>
 <text x="54" y="42" fill="#E9F0E9" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="14.5" font-weight="700" letter-spacing="2">RECENT LANGUAGE ACTIVITY</text>
-<text x="800" y="42" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.5" font-weight="400" text-anchor="end" letter-spacing="1.2">LAST 90 DAYS / SYNC 24 DEC 2026</text>
+<text x="800" y="42" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9.5" font-weight="400" text-anchor="end" letter-spacing="1.2">LAST 90 DAYS / SYNC 25 DEC 2026</text>
 <line x1="40" y1="60" x2="800" y2="60" stroke="#A7B8B7" stroke-width="1" opacity="0.26" stroke-linecap="butt"/>
 <text x="40" y="84" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" letter-spacing="2">LANGUAGE</text>
 <text x="560" y="84" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" text-anchor="end" letter-spacing="1.8">FILE TOUCHES</text>
 <line x1="596" y1="76" x2="596" y2="238" stroke="#A7B8B7" stroke-width="0.7" opacity="0.16" stroke-linecap="butt"/>
 <circle cx="604" cy="91" r="2.4" fill="#7BD8C0"/>
 <text x="614" y="96" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" letter-spacing="1.4">PUBLIC CALENDAR</text>
-<text x="614" y="138" fill="#E9F0E9" font-family="&apos;Avenir Next&apos;, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="38" font-weight="700">325</text>
+<text x="614" y="138" fill="#E9F0E9" font-family="&apos;Avenir Next&apos;, &apos;Segoe UI&apos;, &apos;Helvetica Neue&apos;, Arial, sans-serif" font-size="38" font-weight="700">326</text>
 <text x="790" y="138" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="9" font-weight="400" text-anchor="end" letter-spacing="0.8">CONTRIBUTIONS</text>
 <line x1="614" y1="166" x2="800" y2="166" stroke="#A7B8B7" stroke-width="0.6" opacity="0.18" stroke-linecap="butt"/>
 <text x="614" y="187" fill="#A7B8B7" font-family="&apos;SFMono-Regular&apos;, &apos;Cascadia Code&apos;, Consolas, &apos;Liberation Mono&apos;, monospace" font-size="8.8" font-weight="400" letter-spacing="0.6">ACTIVE DAYS</text>
